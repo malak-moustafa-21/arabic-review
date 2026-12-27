@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<meta name="author" content="ملك مصطفى رشاد">
+<title>الأخطاء الشائعة وقواعد النحو العربي — منصة المذاكرة والمراجعة النهائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* 2. RTL Arabic typography mapping */
+  --font-headline: 'Cairo', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  /* Style effects */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: 0;
+  --label-tracking: 0;
+
+  /* 3. Shared semantic, focus, scale & motion tokens */
+  --positive: #2b6e52;
+  --positive-bg: #e7f3ed;
+  --error-bg: #fdeceb;
+  --warning: #9a6700;
+  --warning-bg: #fef6df;
+  --info-bg: #e8f1f4;
+  --focus: #1f4e5f;
+
+  --display-size: clamp(2rem, 1.4rem + 2.5vw, 3.1rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+  --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.875rem);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+a { color: var(--secondary); text-decoration: underline; text-underline-offset: 4px; }
+a:hover { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Page shell */
+.site-header {
+  background: var(--surface-container-low);
+  border-bottom: var(--section-rule);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.hero-standfirst {
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin: 0 0 var(--space-lg);
+  max-width: 68ch;
+}
+
+/* KPI Strip in header */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.kpi-val {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--secondary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Main two-column layout */
+.page-grid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  align-items: start;
+}
+.page-grid * { min-width: 0; }
+
+/* Sidebar TOC */
+.sidebar-nav {
+  position: sticky;
+  top: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+.sidebar-title {
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.toc-unit {
+  margin-bottom: var(--space-md);
+}
+.toc-unit-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  text-decoration: none;
+  font-size: 0.88rem;
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background: var(--surface-container);
+  color: var(--secondary);
+}
+.toc-link.is-active {
+  background: var(--info-bg);
+  color: var(--secondary);
+  font-weight: 700;
+}
+.toc-check {
+  color: var(--positive);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* Mobile Quick Nav */
+.mobile-nav {
+  display: none;
+  background: var(--surface-container);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-sm) var(--space-md);
+  gap: var(--space-xs);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.mobile-nav a {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+/* Sections */
+.content-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+.topic-section {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+}
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 var(--space-xs);
+  color: var(--on-surface);
+}
+.section-standfirst {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--secondary);
+  margin: 0;
+}
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: var(--space-lg) 0 var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+/* Teacher & Academic Dual Box */
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.teacher-box {
+  background: var(--info-bg);
+  border-inline-start: 4px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.academic-box {
+  background: var(--surface-container);
+  border-inline-start: 4px solid var(--tertiary);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.box-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-headline);
+  font-size: var(--label-size);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  color: var(--secondary);
+}
+.academic-box .box-tag { color: var(--tertiary); }
+.teacher-box p, .academic-box p { margin: 0 0 var(--space-xs); max-width: 65ch; }
+.teacher-box p:last-child, .academic-box p:last-child { margin-bottom: 0; }
+
+/* Card Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.concept-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.index-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.concept-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--on-surface);
+}
+.concept-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--on-surface-variant);
+}
+.example-chip {
+  display: inline-block;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: 0.88rem;
+  padding: 2px var(--space-sm);
+  border-radius: var(--rounded);
+  margin-top: var(--space-xs);
+  border: 1px solid var(--outline-variant);
+}
+
+/* Comparison Lists / Callouts */
+.rule-callout {
+  background: var(--warning-bg);
+  border-inline-start: 4px solid var(--primary-container);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  margin: var(--space-md) 0;
+}
+.clean-list {
+  margin: var(--space-sm) 0;
+  padding-inline-start: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.clean-list li { max-width: 70ch; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container-low);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 0.95rem;
+}
+thead th {
+  background: var(--surface-container);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+  white-space: nowrap;
+}
+tbody td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--background); }
+
+.bad-word {
+  color: var(--error);
+  font-weight: 700;
+  background: var(--error-bg);
+  padding: 1px 6px;
+  border-radius: var(--rounded);
+  display: inline-block;
+}
+.good-word {
+  color: var(--positive);
+  font-weight: 700;
+  background: var(--positive-bg);
+  padding: 1px 6px;
+  border-radius: var(--rounded);
+  display: inline-block;
+}
+
+/* SVG Mind Maps */
+.diagram-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  text-align: center;
+}
+.diagram-caption {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+  font-weight: 600;
+}
+.diagram-box svg {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Controls, Filters, Inputs */
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  margin: var(--space-md) 0;
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-radius: var(--rounded-lg);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 210px;
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.text-input, .select-input {
+  height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  width: 100%;
+}
+.select-input { padding-inline-end: 2rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--secondary); border-color: var(--secondary); }
+.btn:active { transform: translateY(1px); }
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+}
+.btn-secondary:hover { background: var(--surface-container-high); color: var(--on-surface); border-color: var(--outline); }
+.btn-sm { min-height: 38px; padding: var(--space-xs) var(--space-sm); font-size: 0.9rem; }
+.btn-pill-active { background: var(--secondary); color: var(--on-primary); border-color: var(--secondary); }
+
+/* Interactive Sentence Dissector */
+.irab-lab {
+  background: var(--background);
+  border: var(--card-border);
+  border-top: 3px solid var(--secondary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.irab-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.irab-token {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  cursor: pointer;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.irab-token:hover { border-color: var(--secondary); background: var(--info-bg); }
+.irab-token.selected { background: var(--secondary); color: var(--on-primary); border-color: var(--secondary); }
+.irab-detail {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.98rem;
+}
+
+/* Mini Quiz & Exam Bank */
+.quiz-box {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.quiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.quiz-q {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.quiz-q-title {
+  font-weight: 700;
+  margin: 0 0 var(--space-sm);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.quiz-opt {
+  text-align: right;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover { background: var(--surface-container); border-color: var(--secondary); }
+.quiz-opt.is-correct { background: var(--positive-bg); border-color: var(--positive); color: var(--positive); font-weight: 700; }
+.quiz-opt.is-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); font-weight: 700; }
+.quiz-feedback {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.94rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: var(--positive-bg); color: var(--positive); }
+.quiz-feedback.err { background: var(--error-bg); color: var(--error); }
+
+/* Flashcards */
+.flashcard-stage {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  cursor: pointer;
+}
+.flashcard-term {
+  font-family: var(--font-headline);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--secondary);
+}
+.flashcard-ans {
+  font-size: 1.05rem;
+  max-width: 58ch;
+  color: var(--on-surface);
+}
+
+/* Collapsible details */
+details.accordion {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-sm) 0;
+}
+details.accordion summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+details.accordion[open] summary {
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--outline-variant);
+  color: var(--secondary);
+}
+
+.section-complete-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  border-top: var(--section-rule);
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 900px) {
+  .page-grid { grid-template-columns: 1fr; padding: var(--space-md); }
+  .sidebar-nav { display: none; }
+  .mobile-nav { display: flex; }
+}
+@media (max-width: 640px) {
+  .page-grid { grid-template-columns: 1fr; }
+  aside { display: none; }
+  .topic-section { padding: var(--space-md); }
+  .site-header { padding: var(--space-lg) var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">دليل الفاينال التفاعلي</span>
+        <span class="dossier-meta">مادة: اللغة العربية (1) — الأخطاء الشائعة وقواعد النحو والبلاغة</span>
+        <span class="dossier-pill" style="background: var(--info-bg); color: var(--secondary); border: 1px solid var(--secondary);">إعداد وتصميم: ملك مصطفى رشاد</span>
+      </div>
+      <div class="dossier-left">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">إعادة ضبط التقدم</button>
+      </div>
+    </div>
+
+    <h1 class="hero-title">موسوعة المذاكرة التفاعلية: الأخطاء الشائعة وقواعد النحو العربي</h1>
+    <p class="hero-standfirst">شرح مبسط بالعامية المصرية كأن مدرسًا قاعد معاك، مع الحفاظ الكامل على كل تعريف وقاعدة وأمثلة الكتاب — ومجهز بخرائط ذهنية وجداول مقارنة وبنك أسئلة شامل للفاينال.</p>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <span class="kpi-label">إنجاز المنهج</span>
+        <span class="kpi-val" id="kpi-completed">0 / 12 وحدة</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-bar-fill"></div></div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">نقاط التمارين والتدريبات</span>
+        <span class="kpi-val" id="kpi-score">0 إجابة صحيحة</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">بطاقات المراجعة السريعة</span>
+        <span class="kpi-val">3 وحدات + بنك فاينال</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">تغطية المرجع الأساسي</span>
+        <span class="kpi-val">100% من المقرر</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="التنقل السريع بين الموضوعات">
+  <a href="#sec-01">01 اللغة ومميزاتها</a>
+  <a href="#sec-02">02 التحديات والنهوض</a>
+  <a href="#sec-03">03 لغة الإعلام</a>
+  <a href="#sec-04">04 الوقف والترقيم</a>
+  <a href="#sec-05">05 الكلمات الدخيلة</a>
+  <a href="#sec-06">06 الأخطاء الشائعة</a>
+  <a href="#sec-07">07 الكلمة والإعراب والبناء</a>
+  <a href="#sec-08">08 الجملة الاسمية والفعلية</a>
+  <a href="#sec-09">09 النواسخ كلها</a>
+  <a href="#sec-10">10 إعراب المضارع</a>
+  <a href="#sec-11">11 المفاعيل والأسماء المبنية</a>
+  <a href="#sec-12">12 البلاغة والأدب والمسرح</a>
+  <a href="#sec-exam">المراجعة النهائية والامتحان</a>
+</nav>
+
+<div class="page-grid">
+  <aside class="sidebar-nav" aria-label="فهرس الوحدات الدراسية">
+    <h2 class="sidebar-title">خريطة المنهج الدراسي</h2>
+
+    <div class="toc-unit">
+      <span class="toc-unit-label">الوحدة 1: اللغة والإعلام والأخطاء الشائعة</span>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#sec-01" data-sec="sec-01"><span>01. تعريف اللغة ومميزاتها</span><span class="toc-check" id="chk-sec-01"></span></a></li>
+        <li><a class="toc-link" href="#sec-02" data-sec="sec-02"><span>02. التحديات وإعادة النهضة</span><span class="toc-check" id="chk-sec-02"></span></a></li>
+        <li><a class="toc-link" href="#sec-03" data-sec="sec-03"><span>03. لغة الإعلام وخصائصها</span><span class="toc-check" id="chk-sec-03"></span></a></li>
+        <li><a class="toc-link" href="#sec-04" data-sec="sec-04"><span>04. الوقف وعلامات الترقيم</span><span class="toc-check" id="chk-sec-04"></span></a></li>
+        <li><a class="toc-link" href="#sec-05" data-sec="sec-05"><span>05. الكلمات الدخيلة (42 كلمة)</span><span class="toc-check" id="chk-sec-05"></span></a></li>
+        <li><a class="toc-link" href="#sec-06" data-sec="sec-06"><span>06. الأخطاء الشائعة والفروق</span><span class="toc-check" id="chk-sec-06"></span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc-unit">
+      <span class="toc-unit-label">الوحدة 2: قواعد النحو العربي</span>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#sec-07" data-sec="sec-07"><span>07. الكلمة والإعراب والبناء</span><span class="toc-check" id="chk-sec-07"></span></a></li>
+        <li><a class="toc-link" href="#sec-08" data-sec="sec-08"><span>08. الجملة الاسمية والفعلية</span><span class="toc-check" id="chk-sec-08"></span></a></li>
+        <li><a class="toc-link" href="#sec-09" data-sec="sec-09"><span>09. النواسخ (كان، كاد، إن، لا)</span><span class="toc-check" id="chk-sec-09"></span></a></li>
+        <li><a class="toc-link" href="#sec-10" data-sec="sec-10"><span>10. إعراب الفعل المضارع</span><span class="toc-check" id="chk-sec-10"></span></a></li>
+        <li><a class="toc-link" href="#sec-11" data-sec="sec-11"><span>11. المفاعيل والمبنيات والقواعد</span><span class="toc-check" id="chk-sec-11"></span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc-unit">
+      <span class="toc-unit-label">الوحدة 3: البلاغة والمسرح والنقد</span>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#sec-12" data-sec="sec-12"><span>12. البلاغة والأدب والمسرح والنقد</span><span class="toc-check" id="chk-sec-12"></span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc-unit">
+      <span class="toc-unit-label">الاستعداد للفاينال</span>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#sec-exam" data-sec="sec-exam"><span>بنك المراجعة والامتحان الشامل</span><span class="toc-check" id="chk-sec-exam"></span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content-col">
+
+    <!-- ==================== SECTION 01 ==================== -->
+    <section class="topic-section" id="sec-01">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 01</span>
+          <span class="dossier-meta">الفصل الأول — اللغة والإعلام</span>
+        </div>
+        <span class="dossier-meta">الأساس النظري</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">تعريف اللغة، مميزات العربية الستة، ومستويات التعبير</h2>
+        <p class="section-standfirst">ليه اللغة مش مجرد كلام بنقوله، وإيه اللي بيخلي اللغة العربية أغنى لغات العالم وأكثرها مرونة؟</p>
+      </div>
+
+      <div class="explain-grid">
+        <div class="teacher-box">
+          <span class="box-tag"><i data-lucide="message-circle" width="16" height="16"></i> المدرس بيشرحلك بالبلدي</span>
+          <p>تخيل إن الأفكار اللي جوا دماغك دي حاجات مش متشافه؛ اللغة هي «الوعاء» أو الطبق اللي بتقدم فيه أفكارك للناس عشان يفهموك. عشان كده سقراط قال جملته الشهيرة: <strong>«تحدث حتى أراك»</strong> — يعني كلامك هو اللي بيكشف عقلك وشخصيتك!</p>
+          <p>وابن جني لما جه يعرّف اللغة، ركز على 3 نقط: إنها <strong>أصوات</strong> بتطلع من اللسان، وإنها <strong>وظيفة اجتماعية</strong> بنعبر بيها عن أهدافنا، وإن <strong>كل قوم</strong> ليهم لغتهم الخاصة بيهم.</p>
+        </div>
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="book-open" width="16" height="16"></i> التعريف الأكاديمي المقرر</span>
+          <p><strong>اللغة:</strong> هي وعاء الفكر وأداة للتواصل والتعارف بين ملايين البشر في مختلف أنحاء العالم.</p>
+          <p><strong>تعريف ابن جني:</strong> «حدُّ اللغة أصواتٌ يعبر بها كل قوم عن أغراضهم». يؤكد هذا التعريف: (1) الطبيعة الصوتية للغة، (2) وظيفتها الاجتماعية في التعبير ونقل الفكر، (3) أنها تُستخدم داخل مجتمع إذ لكل قوم لغتهم.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">خريطة مفاهيم: مميزات اللغة العربية الستة</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 270" aria-hidden="true">
+          <rect x="275" y="100" width="230" height="64" rx="6" fill="var(--secondary)" />
+          <text x="390" y="128" text-anchor="middle" fill="var(--surface-container-low)" font-family="Cairo, sans-serif" font-size="16" font-weight="700">مميزات اللغة العربية</text>
+          <text x="390" y="150" text-anchor="middle" fill="var(--primary-container)" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12">6 ركائز لغوية أساسية</text>
+
+          <line x1="275" y1="115" x2="180" y2="55" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="275" y1="132" x2="180" y2="132" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="275" y1="149" x2="180" y2="210" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="505" y1="115" x2="600" y2="55" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="505" y1="132" x2="600" y2="132" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="505" y1="149" x2="600" y2="210" stroke="var(--outline)" stroke-width="1.5" />
+
+          <rect x="15" y="20" width="165" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="97" y="45" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">1. الترادف</text>
+          <text x="97" y="68" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">تعدد الألفاظ لمعنى متشابه</text>
+
+          <rect x="15" y="99" width="165" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="97" y="124" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">2. كثرة المفردات</text>
+          <text x="97" y="147" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">أكبر ثروة معجمية بالعالم</text>
+
+          <rect x="15" y="178" width="165" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="97" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">3. الفصاحة</text>
+          <text x="97" y="226" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">لفظ حسن مألوف ومعنى صحيح</text>
+
+          <rect x="600" y="20" width="165" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="682" y="45" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">4. التخفيف</text>
+          <text x="682" y="68" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">غالبية الأصول ثلاثية ثم رباعية</text>
+
+          <rect x="600" y="99" width="165" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="682" y="124" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">5. الاشتقاق</text>
+          <text x="682" y="147" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">توليد كلمة من أخرى (كتب-كاتب)</text>
+
+          <rect x="600" y="178" width="165" height="66" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="682" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">6. كثرة علومها</text>
+          <text x="682" y="226" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">نحو، صرف، بلاغة، عروض وقوافي</text>
+        </svg>
+        <div class="diagram-caption">شكل (1): المميزات الست التي تنفرد بها اللغة العربية وفق المنهج الجامعي</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="concept-card">
+          <span class="index-num">01 — الترادف</span>
+          <h4 class="concept-title">أسماء كتير لنفس المعنى</h4>
+          <p class="concept-desc">اختلاف الألفاظ وتعددها مع تشابه المعنى. بص الأرقام دي في الامتحان:</p>
+          <span class="example-chip">المحبة: +50 مرادف | العسل: +80 اسم</span>
+          <span class="example-chip">الأسد: +500 اسم | السيف: +1000 اسم</span>
+          <span class="example-chip">القيامة: الحاقة، الواقعة، القارعة، الغاشية، الساعة، الآزفة، الصاخة، يوم الدين</span>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">02 — كثرة المفردات</span>
+          <h4 class="concept-title">بحر كلمات لا مثيل له</h4>
+          <p class="concept-desc">العربية بتحتوي على عدد ضخم جدًا من المفردات؛ ولا توجد أي لغة في العالم بتمتلك نفس العدد أو أكثر.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">03 — الفصاحة</span>
+          <h4 class="concept-title">جمال اللفظ وصحة المعنى</h4>
+          <p class="concept-desc">إن الكلمة تبقى حلوة ومألوفة على الودن في الاستعمال، <strong>بشرط</strong> إن المعنى المفهوم منها يكون صحيحًا ومظبوطًا.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">04 — التخفيف</span>
+          <h4 class="concept-title">أصل الكلمة قصير وخفيف</h4>
+          <p class="concept-desc">معظم مفردات العربية أصلها <strong>ثلاثي</strong> (3 حروف)، وبعديه ييجي الأصل <strong>الرباعي</strong>، وبعدهم الخماسي والسداسي بالترتيب.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">05 — الاشتقاق</span>
+          <h4 class="concept-title">توليد كلمات من جذر واحد</h4>
+          <p class="concept-desc">هو أخذ كلمة من كلمة أو أكثر مع التناسب في المعنى والحروف.</p>
+          <span class="example-chip">مثال: كَتَبَ ← كاتب / مكتوب / كتاب</span>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">06 — كثرة علوم اللغة</span>
+          <h4 class="concept-title">منظومة علوم متكاملة</h4>
+          <p class="concept-desc">بتساعد على تحليل النصوص وتفسير المعاني وحفظ التراث: <strong>البلاغة</strong> (بيان + بديع + معاني)، <strong>النحو</strong>، <strong>الصرف</strong>، <strong>العروض والقوافي</strong>.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">مستويات التعبير باللغة العربية (3 مستويات)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المستوى</th>
+              <th>الوصف العلمي</th>
+              <th>أين يُستخدم؟ (بالبلدي)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>المستوى الأول</strong></td>
+              <td>التذوق الفني الجمالي</td>
+              <td>في الأدب والفن والشعر والرواية — بيعتمد على الخيال والعاطفة.</td>
+            </tr>
+            <tr>
+              <td><strong>المستوى الثاني</strong></td>
+              <td>العلمي النظري التجريبي</td>
+              <td>في العلوم والنظريات والأبحاث — لغة دقيقة ومحددة المصطلحات.</td>
+            </tr>
+            <tr>
+              <td><strong>المستوى الثالث</strong></td>
+              <td>الاجتماعي العادي</td>
+              <td>في <strong>الصحافة ووسائل الإعلام</strong> بوجه عام — لغة تواصل مفهومة للجمهور.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-01"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت الموضوع الأول؟ علّم عليه عشان يظهر في نسبة إنجازك.</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-01" onclick="toggleSectionComplete('sec-01')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02 ==================== -->
+    <section class="topic-section" id="sec-02">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 02</span>
+          <span class="dossier-meta">الفصل الأول — اللغة والإعلام</span>
+        </div>
+        <span class="dossier-meta">التشخيص والعلاج</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">التحديات المعاصرة وكيفية إعادة العربية إلى سابق عهدها</h2>
+        <p class="section-standfirst">إيه اللي بيهدد لغتنا دلوقتي من جوا ومن برا، وإزاي نرجعها قوية زي زمان في 9 خطوات عملية؟</p>
+      </div>
+
+      <div class="teacher-box">
+        <span class="box-tag"><i data-lucide="shield-alert" width="16" height="16"></i> الفكرة ببساطة</span>
+        <p>أي خطر بيواجه اللغة العربية بينقسم لنوعين: مشاكل جاية من <strong>عندنا إحنا (تحديات داخلية)</strong> زي استسهال العامية والفرانكوآراب على السوشيال ميديا، وضغوط جاية من <strong>برا (تحديات خارجية)</strong> زي العولمة والغزو الفكري ومزاحمة اللغات الأجنبية.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>التحديات الداخلية (من داخل المجتمع)</th>
+              <th>التحديات الخارجية (وافدة من الخارج)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>السبب الأساسي</strong></td>
+              <td>الأزمة الحضارية التي تعيشها الأمة العربية.</td>
+              <td>العولمة ومحاولة السيطرة على ثقافات الشعوب والقضاء على التنوع اللساني.</td>
+            </tr>
+            <tr>
+              <td><strong>المظاهر</strong></td>
+              <td>
+                1. الدعوة لهجر الفصحى واستبدالها بالعاميات المحكية.<br>
+                2. مزج الفصحى بالعامية بحجة التسهيل والتيسير.<br>
+                3. الاعتماد على اللغات الأجنبية كبديل.<br>
+                4. الأثر السلبي لمواقع التواصل (شيوع الأخطاء الإملائية واللغوية واستخدام <strong>الفرانكوآراب</strong>).
+              </td>
+              <td>
+                1. مزاحمة اللغات الأخرى للغة العربية.<br>
+                2. الغزو الفكري الوافد من الأمم الأخرى عبر العولمة.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>كيف نتغلب عليها؟</strong></td>
+              <td colspan="2">بالتمسك بثوابتنا الثقافية وقيمنا الدينية وشخصيتنا القومية وخصائصنا النفسية والاجتماعية، مع تنفيذ خطة النهوض التساعية.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">روشتة النهوض باللغة العربية (الخطوات التسع كاملة)</h3>
+      <div class="card-grid">
+        <div class="concept-card"><span class="index-num">01</span><h4 class="concept-title">النص اللغوي المعاصر</h4><p class="concept-desc">إيجاد نص لغوي معاصر سهل ومُيسّر كخطوة أولى لجذب الناس.</p></div>
+        <div class="concept-card"><span class="index-num">02</span><h4 class="concept-title">الاستفادة من التراث</h4><p class="concept-desc">الرجوع للقرآن الكريم والحديث الشريف وخطب السلف الصالح لأن فيها مددًا عظيمًا للفصحاء والبلغاء.</p></div>
+        <div class="concept-card"><span class="index-num">03</span><h4 class="concept-title">تنمية مهارات المتكلم</h4><p class="concept-desc">تدريب المتكلم على تلافي أخطاء الكلام والاستفادة من تقنيات التعليم الحديثة.</p></div>
+        <div class="concept-card"><span class="index-num">04</span><h4 class="concept-title">المصطلحات والتعريب</h4><p class="concept-desc">إنتاج مصطلحات عربية وترويجها إعلاميًا ومتابعة أنشطة المجامع اللغوية ومراكز التعريب وتوظيف جديدها حتى تشيع جماهيريًا.</p></div>
+        <div class="concept-card"><span class="index-num">05</span><h4 class="concept-title">المعاجم العصرية</h4><p class="concept-desc">إيجاد معاجم وقواميس عصرية مزودة باللوحات والرسوم التوضيحية وتطويرها باستمرار.</p></div>
+        <div class="concept-card"><span class="index-num">06</span><h4 class="concept-title">من النخبة للجماهير</h4><p class="concept-desc">نقل الوعي باللغة من النخبة للجمهور لتصبح لغة تفكير إعلامي وعلمي تتكيف مع الواقع مع حفظ أصالتها.</p></div>
+        <div class="concept-card"><span class="index-num">07</span><h4 class="concept-title">التزام أجهزة الدولة</h4><p class="concept-desc">التزام المؤسسات وأجهزة الدولة بالفصحى، وبخاصة في <strong>أسماء الطرق والإعلانات العامة</strong>.</p></div>
+        <div class="concept-card"><span class="index-num">08</span><h4 class="concept-title">رسالة الفضائيات</h4><p class="concept-desc">استثمار الفضائيات العربية في الارتقاء بالعربية وإبعاد شبح العاميات المهددة للفصحى.</p></div>
+        <div class="concept-card"><span class="index-num">09</span><h4 class="concept-title">تنقية وتأهيل المذيعين</h4><p class="concept-desc">تنمية قدرات المذيعين وتنقية الفضائيات من الأخطاء؛ فالتزام الإعلام يضبط تطور اللغة <strong>مثل النهر تدفقًا ونماءً</strong>، ودونه تتعرض للتشوه والانحدار.</p></div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-02"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت موضوع التحديات؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-02" onclick="toggleSectionComplete('sec-02')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03 ==================== -->
+    <section class="topic-section" id="sec-03">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 03</span>
+          <span class="dossier-meta">الفصل الأول — اللغة والإعلام</span>
+        </div>
+        <span class="dossier-meta">مفهوم وخصائص وواقع</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">لغة الإعلام: المسميات الخمسة، الخصائص الـ13، الواقع والدور</h2>
+        <p class="section-standfirst">إيه هي «اللغة الثالثة» أو «فصحى العصر»؟ وليه لغة الراديو غير الجريدة، وإيه مشاكل الإعلام العربي حاليًا؟</p>
+      </div>
+
+      <div class="explain-grid">
+        <div class="teacher-box">
+          <span class="box-tag"><i data-lucide="tv" width="16" height="16"></i> الفكرة بالعامية</span>
+          <p>الإعلامي ما يقدرش يتكلم في نشرة الأخبار بلغة معاجم صعبة الناس ما تفهمهاش، ولا ينفع ينزل للعامية السوقية الهابطة! عشان كده طلع مصطلح <strong>«لغة الإعلام»</strong> اللي بتاخد من الفصحى صحتها وقواعدها، ومن لغة الناس بساطتها ووضوحها. الباحثين اختلفوا في تسميتها فسمّوها 5 أسماء لازم تبقى حافظهم:</p>
+        </div>
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="bookmark" width="16" height="16"></i> المسميات الخمسة للغة الإعلام</span>
+          <ol class="clean-list">
+            <li><strong>اللغة الثالثة:</strong> تتوسط اللغة الفصحى واللهجة العامية.</li>
+            <li><strong>فصحى العصر:</strong> تجمع صحة الفصحى وسلامتها مع وضوح العامية وبساطتها.</li>
+            <li><strong>اللغة العربية الجديدة:</strong> تستجيب لمستجدات العصر وحاجات الناطقين بها.</li>
+            <li><strong>النثر العملي:</strong> وسط بين النثر الفني (الأدب) والنثر العادي (التخاطب اليومي) — ظهر مع الصحافة.</li>
+            <li><strong>اللغة البسيطة والواضحة:</strong> لأنها تنأى (تبعد) عن صفات التعالي على القراء.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 class="subhead">خصائص لغة الإعلام (13 خاصية أساسية)</h3>
+      <div class="card-grid" id="media-features-grid"></div>
+
+      <div class="explain-grid">
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="alert-triangle" width="16" height="16"></i> واقع اللغة العربية في وسائل الإعلام (6 مشكلات)</span>
+          <ol class="clean-list">
+            <li>ضعف المستوى اللغوي لبعض مقدمي البرامج واضطرارهم للعامية الفجة مما يخرب الذوق اللغوي.</li>
+            <li>شيوع الكتابة بالعامية في المقالات والإعلانات الإذاعية والتليفزيونية.</li>
+            <li>الركاكة في الكلام، وظهورها جليًا في بعض <strong>برامج الأطفال</strong> (لهجة مطاطة متعثرة تعبث بمخارج الحروف وتراكيب الكلمات — مئات الأخطاء يوميًا).</li>
+            <li>شيوع الأخطاء النحوية حتى عند استخدام الفصحى.</li>
+            <li>استخدام المفردات الأعجمية والمزج بين العربية والإنجليزية بلا مبرر.</li>
+            <li>شيوع الأخطاء اللغوية وعدم مراعاة الفروق اللغوية بين الكلمات.</li>
+          </ol>
+        </div>
+        <div class="teacher-box">
+          <span class="box-tag"><i data-lucide="sparkles" width="16" height="16"></i> دور الإعلام في التنمية اللغوية (4 مهام)</span>
+          <ol class="clean-list">
+            <li><strong>التصدي لطغيان اللهجات العامية</strong> المنتشرة في الوطن العربي.</li>
+            <li><strong>الحد من ازدواجية اللغة</strong> داخل وسائل الإعلام.</li>
+            <li><strong>وقف المد الإعلاني العامي</strong> والترفع عن التداول الاستهلاكي الهابط للغة (فلسفة الناس لا تعني الهبوط للركاكة).</li>
+            <li><strong>تعزيز مهارات العاملين</strong> في المرئي والمسموع للتحدث بالفصحى الميسرة وتدريبهم باستمرار.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-03"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت موضوع لغة الإعلام؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-03" onclick="toggleSectionComplete('sec-03')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04 ==================== -->
+    <section class="topic-section" id="sec-04">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 04</span>
+          <span class="dossier-meta">الفصل الأول — قواعد الكتابة</span>
+        </div>
+        <span class="dossier-meta">الترقيم والوقف</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">قواعد الوقف وعلامات الترقيم في الكتابة الإعلامية</h2>
+        <p class="section-standfirst">ليه علامة واحدة ممكن تغير معنى جملة كاملة؟ إزاي تستخدم العلامات العشر، وإيه المواضع اللي ممنوع تقف فيها نهائيًا؟</p>
+      </div>
+
+      <div class="teacher-box">
+        <span class="box-tag"><i data-lucide="pen-tool" width="16" height="16"></i> ليه بنستخدم علامات الترقيم؟ (6 فوائد)</span>
+        <p>علامات الترقيم في الكتابة عاملة زي إشارات المرور أو نبرة صوت المذيع؛ من غيرها الكلام يدخل في بعضه والقارئ يتوه. أهميتها: (1) إزالة الإبهام والوضوح، (2) توصيل مشاعر الكاتب (فرح/حزن/تعجب/تساؤل)، (3) توصيل الأفكار بدقة، (4) توضيح جزء من المعنى المقصود، (5) الإشارة لانتهاء النص أو المعنى، (6) إظهار الرابط بين الجمل وترتيب الكلام.</p>
+      </div>
+
+      <h3 class="subhead">دليل علامات الترقيم العشر ومواضعها</h3>
+      <div class="table-wrap" id="punctuation-table-wrap"></div>
+
+      <div class="explain-grid">
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="check-circle-2" width="16" height="16"></i> 7 مواضع يُستحب/يجب الوقف عندها</span>
+          <ol class="clean-list">
+            <li><strong>بين القول والمقول</strong> بالنقطتين (:): يقول الجاحظ: «لكل مقام مقال».</li>
+            <li><strong>بعد المنادى:</strong> أيها الشباب، أنتم عماد الوطن.</li>
+            <li><strong>بعد القسم:</strong> والله، لن أترك الحق أبدًا.</li>
+            <li><strong>قبل وبعد الجملة الاعتراضية:</strong> لقد جاء — برغم ساعات عمله الشاقة — لزيارته.</li>
+            <li><strong>بين فعل الشرط وجوابه:</strong> إن تأملت الكون من حولك، رأيت مظاهر قدرة الله.</li>
+            <li><strong>للتنبيه:</strong> انتبه، أمامك أطفال يعبرون الطريق.</li>
+            <li><strong>لتعدد الأنواع والأسماء:</strong> إن المجتمع المصري، رجالًا ونساءً، يعمل من أجل التقدم.</li>
+          </ol>
+        </div>
+        <div class="rule-callout">
+          <span class="box-tag" style="color: var(--error);"><i data-lucide="ban" width="16" height="16"></i> 5 مواضع لا يجوز الوقف فيها بأي حال!</span>
+          <ol class="clean-list">
+            <li>بين <strong>الفعل والفاعل</strong>، أو بين <strong>الفاعل والمفعول به</strong>.</li>
+            <li>بين <strong>المضاف والمضاف إليه</strong>.</li>
+            <li>بين <strong>الصفة والموصوف</strong>.</li>
+            <li>بين <strong>الجار والمجرور</strong>.</li>
+            <li>بعد <strong>أداة الاستثناء</strong>.</li>
+          </ol>
+          <p style="margin-top: var(--space-sm); font-size: 0.92rem;"><strong>سر الامتحان:</strong> لو المذيع وقف بين ركنين متلازمين من دول (زي الفعل وفاعله)، الجملة بتتقطع ومعناها بيبوظ!</p>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-04"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت موضوع الوقف والترقيم؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-04" onclick="toggleSectionComplete('sec-04')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05 ==================== -->
+    <section class="topic-section" id="sec-05">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 05</span>
+          <span class="dossier-meta">الفصل الأول — الثروة اللفظية</span>
+        </div>
+        <span class="dossier-meta">42 كلمة دخيلة</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">الكلمات الدخيلة على اللغة العربية (مستكشف الأصول)</h2>
+        <p class="section-standfirst">كلمات بنستخدمها كل يوم وبنفتكرها عربي أصيل — لكن أصلها فارسي أو تركي أو إنجليزي أو إيطالي! ابحث وصنّف كل الـ 42 كلمة.</p>
+      </div>
+
+      <div class="teacher-box">
+        <span class="box-tag"><i data-lucide="globe" width="16" height="16"></i> يعني إيه كلمة دخيلة؟</span>
+        <p>هي كلمة أجنبية دخلت كلامنا اليومي من لغات تانية زي الفارسية والتركية في العصور القديمة، أو الإنجليزية والفرنسية والإيطالية والألمانية واللاتينية في العصر الحديث. في الامتحان بيجيبلك كلمة ويسألك: أصلها إيه ومعناها إيه؟ استخدم الفلتر اللي تحت ده عشان تذاكرهم بسهولة.</p>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="loan-search">ابحث عن كلمة أو معنى:</label>
+          <input type="text" id="loan-search" class="text-input" placeholder="مثال: بازار، فرمان، فهرس، لوكندة..." oninput="renderLoanwords()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loan-origin">صفّي حسب اللغة الأصلية:</label>
+          <select id="loan-origin" class="select-input" onchange="renderLoanwords()">
+            <option value="all">كل اللغات (42 كلمة)</option>
+            <option value="فارسي">أصل فارسي</option>
+            <option value="تركي">أصل تركي</option>
+            <option value="إنجليزي">أصل إنجليزي</option>
+            <option value="أخرى">فرنسي / إيطالي / ألماني / لاتيني</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الكلمة</th>
+              <th>اللغة الأصلية</th>
+              <th>المعنى والشرح حسب الكتاب</th>
+            </tr>
+          </thead>
+          <tbody id="loanwords-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-05"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت مراجعة الكلمات الدخيلة؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-05" onclick="toggleSectionComplete('sec-05')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06 ==================== -->
+    <section class="topic-section" id="sec-06">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 06</span>
+          <span class="dossier-meta">الفصل الأول — صلب المادة</span>
+        </div>
+        <span class="dossier-meta">الأخطاء الشائعة الـ 5 أقسام</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">الأخطاء الشائعة: الكتابة، النطق، الفروق، الإعلاميين، والأسلوب</h2>
+        <p class="section-standfirst">ده أهم موضوع في مادة «الأخطاء الشائعة»: فيه كل جدول الكتاب باللون الأحمر للخطأ والأخضر للصواب، مع شرح السبب بالبلدي.</p>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="err-search">ابحث عن أي كلمة خطأ أو صواب:</label>
+          <input type="text" id="err-search" class="text-input" placeholder="مثال: مائة، لا تنس، برطمان، تخرج، ملغي..." oninput="renderErrorsSection()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="err-cat">اختر النوع:</label>
+          <select id="err-cat" class="select-input" onchange="renderErrorsSection()">
+            <option value="all">عرض كل الأقسام</option>
+            <option value="writing">1. أخطاء الكتابة (35 كلمة)</option>
+            <option value="speech">2. أخطاء النطق (29 كلمة)</option>
+            <option value="diff">3. الفروق اللغوية بين المتقاربات (12 فرق)</option>
+            <option value="media">4. أخطاء الإعلاميين (21 خطأ بالسبب)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="errors-dynamic-container"></div>
+
+      <h3 class="subhead">خامسًا: 6 أخطاء لغوية وأسلوبية في الكتابة الإعلامية + القاعدة التحريرية</h3>
+      <div class="card-grid">
+        <div class="concept-card"><span class="index-num">01 — الإطالة</span><p class="concept-desc">تكرار نفس الفكرة بألفاظ مختلفة من غير ما تضيف معنى جديد.</p></div>
+        <div class="concept-card"><span class="index-num">02 — الغموض</span><p class="concept-desc">استخدام ضمائر أو أوصاف القارئ ما يعرفش هي راجعة على مين.</p></div>
+        <div class="concept-card"><span class="index-num">03 — المبالغة غير المسندة</span><p class="concept-desc">كتابة أوصاف زي «الأضخم على الإطلاق» من غير دليل أو معيار واضح.</p></div>
+        <div class="concept-card"><span class="index-num">04 — الخلط بين الرأي والخبر</span><p class="concept-desc">لازم نفرق بين المعلومة المؤكدة وبين التفسير أو الانطباع الشخصي.</p></div>
+        <div class="concept-card"><span class="index-num">05 — الكلمات العامة</span><p class="concept-desc">استبدال «حدثت تطورات كثيرة» بمعلومات وأرقام محددة متاحة.</p></div>
+        <div class="concept-card"><span class="index-num">06 — ضعف علامات الترقيم</span><p class="concept-desc">بيؤدي لالتباس المعنى وصعوبة القراءة على المتلقي.</p></div>
+      </div>
+      <div class="rule-callout">
+        <strong>القاعدة التحريرية الذهبية (4 أسئلة قبل النشر):</strong> راجع كل جملة واسأل: (1) هل هي واضحة؟ (2) هل تضيف معلومة؟ (3) هل يمكن التحقق منها؟ (4) هل تناسب الجمهور والغرض؟
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-06"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت موضوع الأخطاء الشائعة؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-06" onclick="toggleSectionComplete('sec-06')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 07 ==================== -->
+    <section class="topic-section" id="sec-07">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 07</span>
+          <span class="dossier-meta">الفصل الثاني — قواعد النحو</span>
+        </div>
+        <span class="dossier-meta">المدخل النحوي</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">أنواع الكلمة، الإعراب والبناء، المعرفة والنكرة، وبناء الأفعال</h2>
+        <p class="section-standfirst">الأساس اللي هيبني عليه باقي النحو كله: إزاي تميز الاسم والفعل والحرف، وإيه الفرق بين المعرب والمبني وعلامات البناء؟</p>
+      </div>
+
+      <div class="explain-grid">
+        <div class="teacher-box">
+          <span class="box-tag"><i data-lucide="layers" width="16" height="16"></i> الكلمة في العربي 3 أنواع بس</span>
+          <ul class="clean-list">
+            <li><strong>الاسم:</strong> بيدل على إنسان (خالد)، حيوان (أسد)، جماد لا يعقل ولا يسمع (مكتب، كراسة)، أو صفة (طويل، جميل).</li>
+            <li><strong>الفعل:</strong> مرتبط بزمن — <strong>الماضي</strong> خلص وعلامته تتخيل بعده كلمة «أمس» (سافر، ضاع)، <strong>المضارع</strong> بيحصل وأنت بتنطقه (أذاكر)، <strong>الأمر</strong> بيدل على الطلب (انتبه، ذاكر، قف).</li>
+            <li><strong>الحرف:</strong> لوحده مالوش معنى محدد، معناه بيظهر جوا الجملة (الجر: من، إلى، عن، على، في، اللام، الباء، الكاف؛ النصب مثل إن وأخواتها؛ العطف: و، ف، ثم، أو، أم؛ النداء: يا، أيا، هيا، أي؛ الشرط: إنْ، مَنْ، إذا، لو؛ النفي: لم، لا، ما؛ الاستثناء: إلا، سوى؛ الاستفهام: هل والهمزة).</li>
+          </ul>
+        </div>
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="git-branch" width="16" height="16"></i> الإعراب vs البناء</span>
+          <p><strong>الإعراب:</strong> تغير حركة آخر الكلمة بتغير موقعها في الجملة أو باختلاف «العوامل» الداخلة عليها (لفظي أو معنوي). أنواعه 4: <strong>الرفع والنصب والجر</strong> (للأسماء)، <strong>والرفع والنصب والجزم</strong> (للأفعال المضارعة — الجر مش للأفعال والجزم مش للأسماء!).</p>
+          <p><strong>البناء:</strong> ثبوت حركة آخر الكلمة مهما اتغير موقعها. <strong>الأسماء المبنية:</strong> الضمائر، أسماء الإشارة (ما عدا هذان وهاتان فمعربان كالمثنى)، الأسماء الموصولة (ما عدا اللذان واللتان)، أسماء الاستفهام والشرط (ما عدا أي)، الأعداد المركبة (11–19)، أسماء الأفعال (صه، إيه، آمين)، أمس وحيث، المختوم بـ «ويه» (سيبويه، نفطويه).</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">خريطة ذهنية: خريطة الإعراب والبناء في الكلمة العربية</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 210" aria-hidden="true">
+          <rect x="295" y="12" width="190" height="44" rx="6" fill="var(--secondary)" />
+          <text x="390" y="39" text-anchor="middle" fill="var(--surface-container-low)" font-family="Cairo" font-size="15" font-weight="700">أقسام الكلمة وحكمها</text>
+
+          <line x1="330" y1="56" x2="140" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="390" y1="56" x2="390" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="450" y1="56" x2="640" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+
+          <rect x="30" y="92" width="220" height="104" rx="6" fill="var(--info-bg)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="140" y="116" text-anchor="middle" fill="var(--secondary)" font-family="Cairo" font-size="14" font-weight="700">1. الاسم (أكثره معرب)</text>
+          <text x="140" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">يرفع وينصب ويجر (لا يُجزم)</text>
+          <text x="140" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">المبني قليل: ضمائر، إشارة، موصول،</text>
+          <text x="140" y="182" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">أعداد مركبة، سيبويه، أمس، حيث</text>
+
+          <rect x="280" y="92" width="220" height="104" rx="6" fill="var(--warning-bg)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <text x="390" y="116" text-anchor="middle" fill="var(--tertiary)" font-family="Cairo" font-size="14" font-weight="700">2. الفعل (ماضٍ، مضارع، أمر)</text>
+          <text x="390" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">الماضي والأمر مبنيان دائمًا</text>
+          <text x="390" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">المضارع معرب (رفع/نصب/جزم)</text>
+          <text x="390" y="182" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">ويبنى مع نون التوكيد أو النسوة</text>
+
+          <rect x="530" y="92" width="220" height="104" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="640" y="116" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="14" font-weight="700">3. الحرف (مبني كله دائمًا)</text>
+          <text x="640" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">لا يظهر معناه إلا داخل الجملة</text>
+          <text x="640" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">حروف الجر، النصب، الجزم،</text>
+          <text x="640" y="182" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="11">العطف، النداء، الشرط، الاستفهام</text>
+        </svg>
+        <div class="diagram-caption">شكل (2): خريطة الإعراب والبناء بين الاسم والفعل والحرف</div>
+      </div>
+
+      <h3 class="subhead">جدول العلامات الأصلية والفرعية للإعراب</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>حالة الإعراب</th>
+              <th>العلامة الأصلية</th>
+              <th>العلامات الفرعية ومواضعها</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الرفع</strong></td>
+              <td>الضمة (المفرد، جمع التكسير، جمع المؤنث السالم)</td>
+              <td><strong>الألف:</strong> للمثنى | <strong>الواو:</strong> لجمع المذكر السالم والأسماء الخمسة | <strong>ثبوت النون:</strong> للأفعال الخمسة</td>
+            </tr>
+            <tr>
+              <td><strong>النصب</strong></td>
+              <td>الفتحة (المفرد، جمع التكسير)</td>
+              <td><strong>الكسرة:</strong> جمع المؤنث السالم | <strong>الياء:</strong> المثنى وجمع المذكر السالم | <strong>الألف:</strong> الأسماء الخمسة | <strong>حذف النون:</strong> الأفعال الخمسة</td>
+            </tr>
+            <tr>
+              <td><strong>الجر</strong></td>
+              <td>الكسرة (المفرد، جمع التكسير، جمع المؤنث السالم)</td>
+              <td><strong>الفتحة:</strong> الممنوع من الصرف | <strong>الياء:</strong> المثنى، جمع المذكر السالم، الأسماء الخمسة</td>
+            </tr>
+            <tr>
+              <td><strong>الجزم</strong></td>
+              <td>السكون (المضارع صحيح الآخر)</td>
+              <td><strong>حذف حرف العلة:</strong> المضارع المعتل الآخر | <strong>حذف النون:</strong> الأفعال الخمسة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid">
+        <div class="concept-card">
+          <span class="index-num">درجات المعرفة الـ 6</span>
+          <h4 class="concept-title">المعرفة والنكرة والعدد</h4>
+          <p class="concept-desc"><strong>المعرفة:</strong> العلم، الضمير، اسم الإشارة، الاسم الموصول، المعرف بـ «ال»، المعرف بالإضافة. <strong>المذكر والمؤنث:</strong> حقيقي ومجازي.</p>
+          <p class="concept-desc"><strong>شروط جمع المذكر السالم:</strong> مفرد، مذكر، عاقل، يسلم مفرده (صحفيون، إذاعيون). لو فقد شرطًا يبقى <strong>ملحق بجمع المذكر السالم</strong>: (العالمون: غير عاقل، أولو: ليس لها مفرد، سنون وأرضون: مفردها مؤنث).</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">بناء الفعل الماضي (مبني دائمًا)</span>
+          <h4 class="concept-title">فتح — سكون — ضم</h4>
+          <p class="concept-desc">• <strong>الفتح:</strong> لم يتصل به شيء (كتَبَ)، تاء التأنيث (كتَبَتْ)، ألف الاثنين (كتَبَا).</p>
+          <p class="concept-desc">• <strong>السكون:</strong> مع ضمير رفع متحرك: تاء الفاعل (كتَبْتُ/تَ/تِ)، نا الفاعلين (كتَبْنا)، نون النسوة (كتَبْنَ).</p>
+          <p class="concept-desc">• <strong>الضم:</strong> مع واو الجماعة فقط (كتَبُوا).</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">بناء الأمر والمضارع</span>
+          <h4 class="concept-title">الأمر يبنى على ما يُجزم به مضارعه</h4>
+          <p class="concept-desc">• <strong>الأمر:</strong> على <strong>السكون</strong> (اكتُبْ، اكتبْنَ)، <strong>حذف حرف العلة</strong> (صلِّ، اتقِ، ادعُ، اسعَ، ارضَ)، <strong>حذف النون</strong> (اكتبوا، اكتبا، اكتبي).</p>
+          <p class="concept-desc">• <strong>المضارع:</strong> معرب إلا في حالتين: مع <strong>نون التوكيد</strong> يبنى على الفتح (والله لتذيعَنَّ)، ومع <strong>نون النسوة</strong> يبنى على السكون (المذيعات يعلقْنَ).</p>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-07"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت أساسيات الكلمة والإعراب؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-07" onclick="toggleSectionComplete('sec-07')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 08 ==================== -->
+    <section class="topic-section" id="sec-08">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 08</span>
+          <span class="dossier-meta">الفصل الثاني — بناء الجملة</span>
+        </div>
+        <span class="dossier-meta">مختبر إعراب تفاعلي</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">الجملة الاسمية والجملة الفعلية، والفاعل ونائب الفاعل</h2>
+        <p class="section-standfirst">الفرق الدلالي بين الجملة الاسمية (الثبوت) والفعلية (التجدد)، وإزاي تبني الفعل للمجهول من غير الغلطة الشهيرة «من قِبل / بواسطة».</p>
+      </div>
+
+      <div class="explain-grid">
+        <div class="teacher-box">
+          <span class="box-tag"><i data-lucide="split" width="16" height="16"></i> الجملة الاسمية (تفيد الثبوت)</span>
+          <p>بتبدأ بمبتدأ (موضوع الكلام) وبعديه خبر (الحكم عليه)، والأصل فيهم الاتنين يكونوا مرفوعين. المبتدأ غالبًا معرفة (اسم ظاهر أو مصدر مؤول)، لكن <strong>ينفع ييجي نكرة في 4 حالات</strong>:</p>
+          <ol class="clean-list">
+            <li>ألفاظ العموم: كل، جميع، كافة، عامة.</li>
+            <li>نكرة مختصة موصوفة: رجلٌ عالمٌ.</li>
+            <li>دالة على الدعاء: نصرٌ للمؤمنين.</li>
+            <li>تأخر المبتدأ عن الخبر شبه الجملة: <strong>في الاستوديو مذيعٌ</strong>.</li>
+          </ol>
+          <p>والخبر 3 أنواع: <strong>مفرد</strong> (الطالبة مجتهدة)، <strong>جملة اسمية أو فعلية</strong> (المسلم يصلي الصلواتِ الخمسَ)، <strong>شبه جملة</strong>. وقد يتقدم الخبر النكرة (مفيدةٌ الأخبارُ) وقد يتعدد الخبر (الصحفي كاتبٌ شاعرٌ ناثرٌ فيلسوفٌ).</p>
+        </div>
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="zap" width="16" height="16"></i> الجملة الفعلية (تفيد التجدد) والفاعل</span>
+          <p>ركناها: <strong>الفعل (المسند)</strong> + <strong>الفاعل (المسند إليه)</strong>. الفعل إما <strong>لازم</strong> (يكتفي بفاعله مثل: مشى، ركض، نام) وإما <strong>متعدٍ</strong> (يحتاج مفعولًا به أو أكثر).</p>
+          <p><strong>أنواع الفاعل الـ 5:</strong> (1) اسم ظاهر (نشر الصحفي/الصحفيان/الصحفيون)، (2) ضمير متصل (كتبتُ/كتبنا/كتبا/كتبوا/تكتبين/كتبن)، (3) ضمير مستتر (أذيعُ الخبرَ)، (4) اسم إشارة أو اسم موصول (أعجبني هذا / الذي)، (5) <strong>مصدر مؤول</strong> (يسعدني أن تذيعَ = إذاعتُك، أو: يسعدني أنك هنا).</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">الفعل المبني للمجهول ونائب الفاعل</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نوع الفعل</th>
+              <th>الماضي المبني للمجهول</th>
+              <th>المضارع المبني للمجهول</th>
+              <th>القاعدة الصوتية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>صحيح</strong></td>
+              <td>كَتَبَ ← كُتِبَ (تسلَّم ← تُسُلِّم)</td>
+              <td>يَكتُب ← يُكتَب</td>
+              <td>ضم الأول وكسر ما قبل الآخر في الماضي؛ ضم الأول وفتح ما قبل الآخر في المضارع.</td>
+            </tr>
+            <tr>
+              <td><strong>أجوف (وسطه علة)</strong></td>
+              <td>ذاعَ ← ذِيعَ (اختار ← اختِير، استعار ← استُعير)</td>
+              <td>يَذِيع ← يُذاع</td>
+              <td>في الماضي: كسر الأول وقلب العلة ياءً؛ في المضارع: ضم الأول وقلبها ألفًا.</td>
+            </tr>
+            <tr>
+              <td><strong>ناقص (آخره علة)</strong></td>
+              <td>قَضَى ← قُضِيَ</td>
+              <td>يَقضِي ← يُقضَى</td>
+              <td>في الماضي: ضم الأول وقلب الألف ياءً؛ في المضارع: ضم الأول وقلبها ألفًا.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rule-callout">
+        <strong>تنبيه إعلامي مهم جدًا في الامتحان:</strong>
+        حذف الفاعل في العربي بيكون لأسباب (الجهل به، العلم به، الخوف منه أو عليه، تعظيمه أو تحقيره، عدم فائدة ذكره). لذلك <strong>يُخطئ الإعلاميون</strong> لما يقولوا: «نوقش الموضوع من قِبل مجلس الوزراء / بواسطة مجلس الوزراء» — دي ترجمة حرفية من <bdi dir="ltr">by / par</bdi>! ولو كان الفعل لازمًا، يمكن بناؤه للمجهول مع الجار والمجرور أو الظرف فيكون شبه الجملة في محل رفع نائب فاعل (جِيءَ بالكتابِ، يُطافُ حولَ الكعبةِ، يُنصَتُ لهذا الشاعرِ).
+      </div>
+
+      <div class="irab-lab">
+        <span class="box-tag"><i data-lucide="mouse-pointer-click" width="16" height="16"></i> مختبر الإعراب التفاعلي — اضغط على أي كلمة عشان يظهرلك إعرابها</span>
+        <div class="controls-row" style="margin: var(--space-sm) 0;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadIrabSentence(0)">أيُّ الناسِ تصفو مشاربه</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadIrabSentence(1)">لكلِّ شيءٍ نقصانُ</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadIrabSentence(2)">رُبَّ مَنْ أنضجتَ غيظًا قلبه</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadIrabSentence(3)">ضُرِبَ الولدُ / أكلتُ التفاحةَ</button>
+        </div>
+        <div class="irab-tokens" id="irab-tokens"></div>
+        <div class="irab-detail" id="irab-detail">اختر جملة واضغط على أي كلمة لعرض إعرابها النموذجي من المنهج.</div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-08"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت موضوع الجملة الاسمية والفعلية؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-08" onclick="toggleSectionComplete('sec-08')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 09 ==================== -->
+    <section class="topic-section" id="sec-09">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 09</span>
+          <span class="dossier-meta">الفصل الثاني — النواسخ</span>
+        </div>
+        <span class="dossier-meta">أفعال وحروف ناسخة</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">النواسخ في العربية: كان، الحروف المشبهة بليس، كاد، إنَّ، ولا النافية للجنس</h2>
+        <p class="section-standfirst">يعني إيه «نسخ» في النحو؟ وإزاي تفرق بين كان الناقصة والتامة، وحكم «أن» مع كاد وعسى وبدأ، والفرق بين «إنَّ» و«أنَّ» و«ما الكافة»؟</p>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 220" aria-hidden="true">
+          <rect x="290" y="14" width="200" height="48" rx="6" fill="var(--primary)" />
+          <text x="390" y="43" text-anchor="middle" fill="var(--on-primary)" font-family="Cairo" font-size="15" font-weight="700">النواسخ (تغيّر حكم المبتدأ والخبر)</text>
+
+          <line x1="340" y1="62" x2="195" y2="100" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="440" y1="62" x2="585" y2="100" stroke="var(--tertiary)" stroke-width="2" />
+
+          <rect x="25" y="100" width="340" height="104" rx="6" fill="var(--info-bg)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="195" y="124" text-anchor="middle" fill="var(--secondary)" font-family="Cairo" font-size="14" font-weight="700">1. نواسخ فعلية (ترفع الاسم وتنصب الخبر)</text>
+          <text x="195" y="152" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">• كان وأخواتها (13 فعلًا)</text>
+          <text x="195" y="176" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">• أفعال المقاربة والرجاء والشروع (كاد وأخواتها)</text>
+
+          <rect x="415" y="100" width="340" height="104" rx="6" fill="var(--warning-bg)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <text x="585" y="124" text-anchor="middle" fill="var(--tertiary)" font-family="Cairo" font-size="14" font-weight="700">2. نواسخ حرفية</text>
+          <text x="585" y="148" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">• إنَّ وأخواتها (تنصب الاسم وترفع الخبر)</text>
+          <text x="585" y="170" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">• الحروف العاملة عمل ليس (ما، إنْ، لا، لات)</text>
+          <text x="585" y="192" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">• لا النافية للجنس (اسمها وخبرها نكرتان)</text>
+        </svg>
+        <div class="diagram-caption">شكل (3): تقسيم النواسخ في اللغة العربية وتأثيرها الإعرابي</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="concept-card">
+          <span class="index-num">أولًا: كان وأخواتها (13 فعلًا)</span>
+          <h4 class="concept-title">ترفع المبتدأ وتنصب الخبر</h4>
+          <p class="concept-desc">• <strong>مرتبة على أوقات اليوم:</strong> كان، أصبح، أضحى، ظل، أمسى، بات، صار، ليس.<br>• <strong>تدل على الاستمرار (تسبق بنفي):</strong> ما زال، ما فتئ، ما برح، ما انفك.<br>• <strong>الوقتية (بمعنى مدة دوام):</strong> ما دام («ما» هنا مصدرية ظرفية وليست نفيًا!).</p>
+          <p class="concept-desc"><strong>ليه ناقصة؟</strong> لأنها تدل على زمن بدون حدث، لذا لا فاعل لها. وقد تأتي <strong>كان تامة</strong> بمعنى حدث/حصل فتأخذ فاعلًا: «جمعت معلومات قيمة فكانت الأخبارُ».<br><strong>خبر ليس:</strong> فعل جامد لا يتصرف، ويكثر دخول الباء الزائدة على خبره: «ليس التلفاز بمملٍّ»، «لست عليهم بمسيطر».</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">ثانيًا: الحروف العاملة عمل ليس</span>
+          <h4 class="concept-title">ما الحجازية، إنْ، لا، لاتَ</h4>
+          <p class="concept-desc">أربعة حروف تفيد النفي وتعمل عمل «ليس» (ترفع الاسم وتنصب الخبر). أشهرها <strong>«ما» الحجازية</strong> في النصوص الأدبية والقرآنية:</p>
+          <span class="example-chip">ما محمدٌ مذيعًا | ما محمدٌ بمذيعٍ | ما هذا بشرًا</span>
+          <span class="example-chip">لاتَ وقتَ مطرٍ (تعمل في أسماء الزمان)</span>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">ثالثًا: كاد وأخواتها (خبرها مضارع دائمًا)</span>
+          <h4 class="concept-title">المقاربة — الرجاء — الشروع</h4>
+          <p class="concept-desc">• <strong>المقاربة (كاد، كرب، أوشك):</strong> يجوز دخول «أن» على خبرها (كاد الصحفي يحرر / أن يحرر).<br>• <strong>الرجاء (عسى):</strong> يجب دخول «أن» على خبرها (عسى الصحفي أن يفوز).<br>• <strong>الشروع (بدأ، جعل، أخذ، طفق):</strong> يمتنع دخول «أن» على خبرها (جعل الكاتب يكتب).</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">رابعًا وخامسًا: إنَّ وأخواتها ولا النافية للجنس (تريكات الامتحان)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الأداة / القاعدة</th>
+              <th>الوظيفة والمعنى</th>
+              <th>أهم قاعدة وتريكة في الامتحان</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>إنَّ / أنَّ / كأنَّ / لكنَّ / ليت / لعلَّ</strong></td>
+              <td>تنصب الاسم وترفع الخبر.<br>إنَّ وأنَّ (توكيد)، كأنَّ (تشبيه)، لكنَّ (استدراك)، ليت (تمني المستحيل)، لعلَّ (ترجي الممكن).</td>
+              <td>• <strong>كسر همزة «إنَّ»:</strong> في أول الجملة أو بعد القول («قال الوزير أمس: إنَّ المفاوضات إيجابية»).<br>• <strong>فتح همزة «أنَّ»:</strong> لا تقع أول الجملة أبدًا، وتُؤوّل بمصدر («يسعدني أنك ناجح» = نجاحك).<br>• <strong>تأخر اسم إنَّ إذا كان الخبر شبه جملة:</strong> «إن في هذه المشكلة <span class="good-word">اتجاهين</span>» (وليس اتجاهان!).</td>
+            </tr>
+            <tr>
+              <td><strong>اللام المزحلقة</strong></td>
+              <td>تفيد زيادة التوكيد وتدخل على خبر إنَّ.</td>
+              <td>أصلها لام ابتداء («لمذيعٌ متميزٌ»)، ولما تدخل «إنَّ» بتتزحلق للخبر منعًا لاجتماع مؤكدين: «إن المذيعَ <strong>لَمتميزٌ</strong>».</td>
+            </tr>
+            <tr>
+              <td><strong>«ما» الكافة vs «ما» الموصولة</strong></td>
+              <td>تحدد هل «إن» هتعمل أم يتبطل عملها؟</td>
+              <td>• <strong>ما الكافة (متصلة):</strong> تكف «إن» عن العمل وتدخل على الاسمية والفعلية: «<strong>إنما</strong> الصحفيُّ كاتبٌ بارعٌ / <strong>إنما</strong> يبدعُ المخرجُ».<br>• <strong>ما الموصولة (منفصلة):</strong> بمعنى الذي وتكون هي اسم إنَّ: «<strong>إن ما</strong> قرأه المذيعُ مفيدٌ».</td>
+            </tr>
+            <tr>
+              <td><strong>لا النافية للجنس</strong></td>
+              <td>نفي الخبر عن جنس الاسم كله.</td>
+              <td>تعمل عمل «إنَّ» بشرط أن يكون اسمها وخبرها <strong>نكرتين</strong>؛ وإذا كان اسمها مفردًا غير مضاف يُبنى على ما يُنصب به في محل نصب: «لا مذيعَ مهملٌ — لا مراسلَيْن كسولان — لا رجلَ في الأستوديو».</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-09"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت موضوع النواسخ؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-09" onclick="toggleSectionComplete('sec-09')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 10 ==================== -->
+    <section class="topic-section" id="sec-10">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 10</span>
+          <span class="dossier-meta">الفصل الثاني — الأفعال</span>
+        </div>
+        <span class="dossier-meta">رفع ونصب وجزم</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">إعراب الفعل المضارع: المرفوع، المنصوب، والمجزوم وأدوات الشرط</h2>
+        <p class="section-standfirst">الفعل المضارع بيبدأ بأحرف «أنيت»، ودايمًا معرب (لا يُكسر بالجر أبدًا!) — إمتى يترفع، إمتى يتنصب، وإمتى يتجزم؟</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="concept-card">
+          <span class="index-num">1. المضارع المرفوع</span>
+          <h4 class="concept-title">لو ما سبقوش ناصب ولا جازم</h4>
+          <p class="concept-desc">• <strong>ضمة ظاهرة</strong> للصحيح: يذيعُ.<br>• <strong>ضمة مقدرة</strong> للمعتل: يسعى، يرمي.<br>• <strong>ثبوت النون</strong> للأفعال الخمسة.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">2. المضارع المنصوب</span>
+          <h4 class="concept-title">أن، لن، كي، حتى، فاء السببية، لام التعليل، لام الجحود</h4>
+          <p class="concept-desc">• <strong>أنْ:</strong> مصدر مؤول (يسعدني أن تحضرَ / أن تصوموا).<br>• <strong>لن:</strong> نفي ونصب واستقبال (لن أسعىَ).<br>• <strong>كي:</strong> نصب واستقبال (كي تلقى).<br>• <strong>حتى:</strong> غاية أو تعليل (حتى تعودوا).<br>• <strong>فاء السببية:</strong> ما قبلها سبب لما بعدها (اجتهد فتنجحَ).<br>• <strong>لام التعليل:</strong> بمعنى كي (لينصرَك).<br>• <strong>لام الجحود:</strong> تسبق بكون منفي (ما كان المؤمنُ ليكذبَ).</p>
+          <span class="example-chip">انتبه: ينصب بالفتحة الظاهرة مع الصحيح والمعتل بالواو/الياء (لن يسموَ، أن يعطيَ)، والمقدرة مع الألف فقط (كي يسعى)!</span>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">3. المضارع المجزوم</span>
+          <h4 class="concept-title">يجزم بالسكون أو حذف العلة أو حذف النون</h4>
+          <p class="concept-desc"><strong>أدوات تجزم فعلًا واحدًا (4):</strong><br>• <strong>لم:</strong> نفي وجزم وقلب، والفعل المنفي بها يستحيل حدوثه (لم يحضرْ، لم يلدْ).<br>• <strong>لمّا:</strong> نفي وجزم وقلب، لكن يمكن حدوثه لاحقًا في المستقبل (حضر المخرج ولمّا يحضرِ المذيعُ).<br>• <strong>لام الأمر:</strong> تفيد الطلب (لتدعُ إلى الحق).<br>• <strong>لا الناهية:</strong> للنهي (لا تسرفْ في الماء).</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">أدوات الشرط الجازمة لفعلين (فعل الشرط + جواب الشرط)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الأداة</th>
+              <th>دلالتها</th>
+              <th>مثال وإعراب سريع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>إنْ</strong></td><td>حرف لربط الجواب بالشرط</td><td>إنْ تفعلْ شرًا تلقَ شرًا (تلقَ: مجزوم بحذف حرف العلة).</td></tr>
+            <tr><td><strong>مَنْ</strong></td><td>اسم شرط للعاقل</td><td>مَنْ يدرسْ ينجحْ.</td></tr>
+            <tr><td><strong>ما / مهما</strong></td><td>اسما شرط لغير العاقل</td><td>وما تنفقوا من خيرٍ يوفَّ إليكم / مهما تقرأْ تستفدْ.</td></tr>
+            <tr><td><strong>متى / أيان</strong></td><td>للزمان</td><td>متى تجتهدْ تنلِ الخيرَ / أيان تسافرْ تجدْ جديدًا.</td></tr>
+            <tr><td><strong>أين / أينما / حيثما / أنى</strong></td><td>للمكان (وحيثما وأنى للمكان والزمان)</td><td>أينما تذهبْ تجدْ أصدقاءَ / أنى تحسنْ تجدْ خيرًا.</td></tr>
+            <tr><td><strong>كيفما</strong></td><td>للحال</td><td>كيفما تعاملِ الناسَ يعاملوكَ.</td></tr>
+            <tr><td><strong>أيّ (الوحيدة المعربة!)</strong></td><td>تلازم الإضافة، وتصلح لكل المعاني</td><td>أيَّ يومٍ تصلْ تجدْني في انتظارك (أي: ظرف زمان منصوب هنا).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-10"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت إعراب المضارع؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-10" onclick="toggleSectionComplete('sec-10')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 11 ==================== -->
+    <section class="topic-section" id="sec-11">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 11</span>
+          <span class="dossier-meta">الفصل الثاني — المنصوبات والمبنيات</span>
+        </div>
+        <span class="dossier-meta">المفاعيل + الإشارة والموصول والاستفهام</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">المفاعيل الخمسة، واو العطف vs المعية، الأسماء المبنية، و11 قاعدة ذهبية</h2>
+        <p class="section-standfirst">كل المنصوبات الأساسية في النحو العربي، وتفريق دقيق بين الإشارة والموصول والاستفهام — وأخطاء شائعة زي «كم عدد» و«هل... أم».</p>
+      </div>
+
+      <h3 class="subhead">أولًا: المفاعيل الخمسة (كلها منصوبة دائمًا!)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المفعول</th>
+              <th>تعريفه وعلامته بالبلدي</th>
+              <th>تفاصيل وأمثلة المنهج المهمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. المفعول به</strong></td>
+              <td>إجابة سؤال «ماذا + الفعل؟» — من وقع عليه الفعل.</td>
+              <td>• <strong>ظاهر:</strong> كتابًا (فتحة)، كتابين/المذيعين (ياء)، الصحفياتِ (كسرة)، أخاك (ألف)، الذي/هذه (مبني في محل نصب).<br>• <strong>مضمر متصل:</strong> ياء المتكلم، نا المتكلمين، كاف الخطاب، هاء الغيبة (أكرمني، أسعدكم، زاره).<br>• <strong>مضمر منفصل:</strong> إياي، إيانا، إياك، إياه...<br>• <strong>أفعال تنصب مفعولين:</strong> أعطى، منح، سأل، كسا، ألبس، علّم، رزق، أطعم، أسكن.<br>• <strong>تنصب 3 مفاعيل:</strong> أرى، أعلم، حدّث، أخبر، خبّر، أنبأ، نبّأ.</td>
+            </tr>
+            <tr>
+              <td><strong>2. المفعول المطلق</strong></td>
+              <td>مصدر منصوب من نفس لفظ الفعل.</td>
+              <td>• <strong>أنواعه:</strong> مؤكد للفعل (أكلت أكلًا)، مبين للنوع (جلست جلوسًا مريحًا / وقفت وقفة المتحير)، مبين للعدد (خطوت خطوتين / ضربته ثلاثًا وعشرين ضربة).<br>• <strong>النائب عن المفعول المطلق:</strong> كل وبعض مضافين للمصدر (اجتهدت كلَّ الاجتهاد)، مرادف المصدر (جلست قعودًا، فرحت جذلًا)، آلة المصدر (ضربته سوطًا)، الإشارة إليه (ضربت ذلك الضرب)، أو حذف فعله (شكرًا لك، سمعًا وطاعة، حجًا مبرورًا).</td>
+            </tr>
+            <tr>
+              <td><strong>3. المفعول لأجله (له)</strong></td>
+              <td>مصدر قلبي منصوب يبين سبب الفعل (إجابة «لماذا؟»).</td>
+              <td>• <strong>صوره:</strong> نكرة منصوب (ذاكرت رغبةً)، معرف بـ ال (للرغبة)، معرف بالإضافة (خشيةَ جوعٍ).<br>• <strong>شروطه الـ 5:</strong> (1) مصدر، (2) قلبي (حب/خوف/أمل/حياء — مش أفعال جوارح زي النوم!)، (3) متحد في الزمن والفاعل، (4) مخالف للفظ الفعل، (5) للتعليل. ويجوز تقديمه: «حبًا في الهدوء جلستُ».</td>
+            </tr>
+            <tr>
+              <td><strong>4. المفعول فيه (الظرف)</strong></td>
+              <td>اسم منصوب يبين زمان أو مكان الفعل ويتضمن معنى «في».</td>
+              <td>• <strong>زمان:</strong> مساءً، سحرًا، غدوة، بكرة، صباحًا، اليوم، أمسِ، غدًا، الليلة، حينًا، وقتًا، أمدًا، أبدًا.<br>• <strong>مكان:</strong> فوق، تحت، أمام، قدّام، وراء، خلف، إزاء، تلقاء، عند، حذاء، ثَمَّ.<br>• <strong>تنبيه:</strong> لو سبقه حرف الجر «في» يتعرب اسمًا مجرورًا (نام في يومِ الرحلة)، ولو خرج عن الظرفية يعرب حسب موقعه (جاء يومُ العيدِ = فاعل).</td>
+            </tr>
+            <tr>
+              <td><strong>5. المفعول معه</strong></td>
+              <td>اسم فضلة منصوب بعد «واو المعية» (بمعنى مع) للمصاحبة فقط.</td>
+              <td>• <strong>الفرق عن واو العطف:</strong> العطف يفيد المشاركة ويتبع ما قبله في الإعراب (جلس المعلمُ والطالبُ)، أما المعية فتفيد المصاحبة والاسم بعدها منصوب دائمًا (على زيد والبحرَ / ركب عمر والفجرَ / جلست والقمرَ).<br>• <strong>لا يكون مفعولًا معه في:</strong> «لا تأكل السمك وتشربَ» (بعدها فعل)، «جاء زيد والمطر نازل» (بعدها جملة حال)، «اشترك زيد وخالته» (الاشتراك لا يتم إلا من اثنين، فالواو عطف).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">ثانيًا: أسماء الإشارة والموصول والاستفهام + القواعد الـ 11 العامة</h3>
+      <div class="card-grid">
+        <div class="concept-card">
+          <span class="index-num">أسماء الإشارة</span>
+          <h4 class="concept-title">للقريب والبعيد (كلها مبنية عدا هذان/هاتان)</h4>
+          <p class="concept-desc">• <strong>للقريب:</strong> هذا، هذه، هذان/هذين، هاتان/هاتين، هؤلاء، هنا (للمكان).<br>• <strong>للبعيد:</strong> ذلك، ذاك (مفرد ومثنى مذكر نادرًا)، تلك (مفرد ومثنى مؤنث نادرًا)، أولئك (جمع مذكر ومؤنث)، هناك، هنالك.<br>• <strong>في الإعراب:</strong> «ها» للتنبيه لا محل لها، و«ذا/تي/أولاء» اسم إشارة مبني، واللام للبعد والكاف للخطاب.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">الأسماء الموصولة</span>
+          <h4 class="concept-title">عامة وخاصة + صلة الموصول</h4>
+          <p class="concept-desc">• <strong>عامة:</strong> مَنْ (عاقل)، ما (غير عاقل)، أيّ (للاثنين).<br>• <strong>خاصة:</strong> الذي، اللذان/اللذين (معربة)، الذين، التي، اللتان/اللتين (معربة)، اللائي/اللاتي/اللواتي.<br>• <strong>صلة الموصول:</strong> جملة خبرية أو شبه جملة (فعلية، اسمية، جار ومجرور، ظرف) بها ضمير عائد يطابق الموصول ولا محل لها من الإعراب.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">الاستفهام وتنبيهاته</span>
+          <h4 class="concept-title">حروف (هل، الهمزة) وأسماء</h4>
+          <p class="concept-desc">• <strong>الإجابة على المنفي:</strong> ألم يعلق المذيع؟ للإثبات <strong>«بلى»</strong> وللنفي <strong>«نعم»</strong>.<br>• <strong>تريكات:</strong> لا تستعمل «أم» مع «هل» (تستعمل مع الهمزة فقط).<br>• تمييز «كم» الاستفهامية مفرد منصوب (كم شاعرًا)، وخطأ قول «كم عدد» — الصواب <strong>«ما عدد»</strong>.<br>• «متى» للزمان مطلقًا، «أيان» للمستقبل فقط، «أيّ» معربة دائمًا.</p>
+        </div>
+      </div>
+
+      <div class="academic-box">
+        <span class="box-tag"><i data-lucide="award" width="16" height="16"></i> الـ 11 قاعدة عامة في النحو (مفاتيح الإعراب السريع في الامتحان)</span>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <div class="example-chip">1. معرفة + معرفة = نعت (الوطنُ العربيُّ)</div>
+          <div class="example-chip">2. نكرة + نكرة = نعت (كتابٌ مفيدٌ)</div>
+          <div class="example-chip">3. معرفة + اسم موصول = نعت (الرجل الذي)</div>
+          <div class="example-chip">4. نكرة + معرفة = مضاف إليه (شعوب العالمِ)</div>
+          <div class="example-chip">5. غير / سوى + اسم = مضاف إليه (غير تامرٍ)</div>
+          <div class="example-chip">6. ظرف + اسم = مضاف إليه (تحت أقدامِ)</div>
+          <div class="example-chip">7. كل، بعض، جميع، كلا، كلتا + اسم = مضاف إليه</div>
+          <div class="example-chip">8. أيّ + اسم = مضاف إليه (أيُّ خيرٍ)</div>
+          <div class="example-chip">9. اسم إشارة + نكرة = خبر (هذا صديقٌ)</div>
+          <div class="example-chip">10. هو، هي، هم + اسم = خبر (العملُ هو بدايةُ)</div>
+          <div class="example-chip">11. أفعل التفضيل + معرفة = مضاف إليه (أفضلُ الناسِ)</div>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-11"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت المفاعيل والمبنيات والقواعد العامة؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-11" onclick="toggleSectionComplete('sec-11')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 12 ==================== -->
+    <section class="topic-section" id="sec-12">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">الموضوع 12</span>
+          <span class="dossier-meta">الفصل الثالث — الأدب والمسرح والنقد</span>
+        </div>
+        <span class="dossier-meta">البلاغة والتحليل والنقد</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">البلاغة العربية، قراءة الشعر، نصوص المسرح، ومدخل إلى النقد الأدبي والفني</h2>
+        <p class="section-standfirst">إزاي تفرق بين الخبر والإنشاء، بين التشبيه والاستعارة والكناية والمجاز المرسل، وبين التلخيص والتحليل والنقد؟</p>
+      </div>
+
+      <div class="explain-grid">
+        <div class="teacher-box">
+          <span class="box-tag"><i data-lucide="feather" width="16" height="16"></i> البلاغة مش كلكعة!</span>
+          <p><strong>البلاغة</strong> هي اختيار التعبير المناسب للموقف والجمهور؛ أحيانًا الجملة البسيطة تكون أبلغ من الجملة الطويلة لو وصلت المعنى بدقة! والأساليب في البلاغة نوعين: <strong>خبري</strong> (ينفع تحكم عليه بالصدق أو الكذب: «افتتحت الجامعة معرضًا للكتاب») و<strong>إنشائي</strong> (لا يحتمل الصدق والكذب: الأمر، النهي، الاستفهام، النداء، التمني).</p>
+        </div>
+        <div class="academic-box">
+          <span class="box-tag"><i data-lucide="eye" width="16" height="16"></i> قاعدة مهنية بين الأدب والصحافة</span>
+          <p>يميل النص الأدبي للإيحاء وتعدد الدلالات، بينما الخبر الصحفي بيلتزم بالوضوح والدقة والتحقق. والتقرير الإنساني ممكن يجمع لغة حية مع معلومات موثقة. <strong>القاعدة الذهبية:</strong> لا تستخدم الاستعارة أو المبالغة في موضع يحتاج إلى معلومة دقيقة، ولا تجعل اللغة المؤثرة بديلًا عن الدليل.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">ملخص الصور البيانية والمحسنات البديعية</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الصيغة البلاغية</th>
+              <th>التعريف والأركان</th>
+              <th>المثال وأثره البلاغي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>التشبيه</strong></td><td>مقارنة بين شيئين اشتركا في صفة بأداة ظاهرة أو مقدرة (مشبه، مشبه به، أداة، وجه شبه).</td><td>«المذيع كالنحلة في نشاطه»؛ ولو حُذفت الأداة ووجه الشبه أصبح <strong>تشبيهًا بليغًا</strong>: «العلم نور» (أقوى وأوجز).</td></tr>
+            <tr><td><strong>الاستعارة</strong></td><td>استخدام لفظ في غير معناه الأصلي لعلاقة المشابهة مع قرينة مانعة.</td><td>«ابتسم الصباح» (أُسنِدت الابتسامة للصباح لتصوير جماله).</td></tr>
+            <tr><td><strong>الكناية</strong></td><td>تعبير يُقصد به معنى ملازم للمعنى الظاهر مع جواز إرادة الظاهر.</td><td>«فلان طويل اليد» (قد تعني الكرم أو السرقة حسب السياق والقرينة).</td></tr>
+            <tr><td><strong>المجاز المرسل</strong></td><td>لفظ في غير معناه الأصلي لعلاقة <strong>غير المشابهة</strong> (كالجزء بالكل أو السبب بالمسبب).</td><td>«قرأت لطه حسين» (أي كتابًا من كتبه).</td></tr>
+            <tr><td><strong>الطباق والمقابلة</strong></td><td>الطباق: لفظان متضادان؛ المقابلة: معنيان أو أكثر ثم ما يقابلهما على الترتيب.</td><td>طباق: «يعلم السر والعلن» | مقابلة: «يكرم المجتهد ويهمل الكسول».</td></tr>
+            <tr><td><strong>الجناس والسجع</strong></td><td>الجناس: تشابه لفظين نطقًا/كتابة واختلاف معنى؛ السجع: توافق أواخر الجمل النثرية.</td><td>سجع: «من جدّ وجد، ومن زرع حصد» (بشرط ألا يطغى الإيقاع على المعنى).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">تحليل الشعر، عناصر المسرح، والفرق بين التلخيص والتحليل والنقد</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 185" aria-hidden="true">
+          <rect x="20" y="25" width="220" height="130" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="130" y="55" text-anchor="middle" fill="var(--on-surface)" font-family="Cairo" font-size="15" font-weight="700">1. التلخيص</text>
+          <text x="130" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="12">ماذا يقول النص؟</text>
+          <text x="130" y="114" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">عرض الأفكار والأحداث الأساسية</text>
+          <text x="130" y="134" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">باختصار دون تدخل أو تقييم</text>
+
+          <line x1="240" y1="90" x2="280" y2="90" stroke="var(--secondary)" stroke-width="2" />
+
+          <rect x="280" y="25" width="220" height="130" rx="6" fill="var(--info-bg)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="390" y="55" text-anchor="middle" fill="var(--secondary)" font-family="Cairo" font-size="15" font-weight="700">2. التحليل</text>
+          <text x="390" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="12">كيف بُني النص؟</text>
+          <text x="390" y="114" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">تفسير عمل اللغة والصور</text>
+          <text x="390" y="134" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">والشخصيات والإيقاع والصراع</text>
+
+          <line x1="500" y1="90" x2="540" y2="90" stroke="var(--tertiary)" stroke-width="2" />
+
+          <rect x="540" y="25" width="220" height="130" rx="6" fill="var(--warning-bg)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <text x="650" y="55" text-anchor="middle" fill="var(--tertiary)" font-family="Cairo" font-size="15" font-weight="700">3. النقد الأدبي</text>
+          <text x="650" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="IBM Plex Sans Arabic" font-size="12">ما مدى نجاح النص؟</text>
+          <text x="650" y="114" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">تقييم فاعلية العناصر وإصدار</text>
+          <text x="650" y="134" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Sans Arabic" font-size="12">حكم معلل بشواهد من النص</text>
+        </svg>
+        <div class="diagram-caption">شكل (4): التدرج المنهجي من التلخيص إلى التحليل ثم النقد المعلل</div>
+      </div>
+      <div class="card-grid">
+        <div class="concept-card">
+          <span class="index-num">مستويات تحليل الشعر (5)</span>
+          <h4 class="concept-title">كيف نقرأ القصيدة؟</h4>
+          <p class="concept-desc">نربط الفكرة بالعاطفة والمعجم والصورة والإيقاع على 5 مستويات: <strong>الصوتي</strong> (الوزن والقافية)، <strong>المعجمي</strong> (الحقول الدلالية كالنور والظلام)، <strong>التركيبي</strong> (التقديم والتأخير والاستفهام والأمر)، <strong>التصويري</strong> (تشبيه/استعارة/رمز)، <strong>الدلالي</strong>.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">عناصر النص المسرحي (6)</span>
+          <h4 class="concept-title">حوار وإرشادات وتجسيد حي</h4>
+          <p class="concept-desc">1. الشخصيات وأهدافها، 2. الحوار (وما يُخفيه)، 3. الصراع الدرامي، 4. الحدث والبناء، 5. الزمان والمكان، 6. <strong>الإرشادات المسرحية</strong> (تعليمات غير منطوقة للحركة والإضاءة والنبرة). نماذج الكتاب: سلمى وكريم (التحقق قبل السبق)، محاكمة خبر كاذب، بين الأمر والحق، الكلمة مسؤولية.</p>
+        </div>
+        <div class="concept-card">
+          <span class="index-num">التلخيص vs التحليل vs النقد</span>
+          <h4 class="concept-title">لا تخلط بينهم في الإجابة!</h4>
+          <p class="concept-desc">• <strong>التلخيص:</strong> يعرض الأفكار والأحداث باختصار.<br>• <strong>التحليل:</strong> يفسر كيف بُني النص وكيف تعمل اللغة والصور والشخصيات.<br>• <strong>النقد:</strong> قراءة تحليلية وتقويمية تُصدر <strong>حكمًا معللًا</strong> على القوة والضعف بشواهد من النص (مش مجرد إعجاب أو تصيد أخطاء).</p>
+        </div>
+      </div>
+
+      <div class="quiz-box" data-quiz-id="q-sec-12"></div>
+      <div class="section-complete-bar">
+        <span class="dossier-meta">خلصت الوحدة الثالثة والأخيرة؟</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-12" onclick="toggleSectionComplete('sec-12')">تمت مذاكرة الموضوع ✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL EXAM REVIEW ==================== -->
+    <section class="topic-section" id="sec-exam">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">ليلة الامتحان</span>
+          <span class="dossier-meta">المراجعة الشاملة وبنك أسئلة الفاينال</span>
+        </div>
+        <span class="dossier-meta">بطاقات + MCQ + صح وغلط + مقالي</span>
+      </div>
+      <div class="section-header">
+        <h2 class="section-title">المراجعة النهائية الشاملة للامتحان (بنك الأسئلة والإجابات النموذجية)</h2>
+        <p class="section-standfirst">راجع أهم التعريفات والفروق ببطاقات الاستذكار السريعة، واختبر نفسك في أسئلة اختيار من متعدد وصح وغلط والأسئلة المقالية وتدريبات الكتاب كاملة.</p>
+      </div>
+
+      <h3 class="subhead">1. بطاقات المراجعة السريعة (اضغط على البطاقة لقلبها)</h3>
+      <div class="controls-row">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="prevFlashcard()">السابق</button>
+        <span class="dossier-meta" id="flashcard-counter">بطاقة 1 من 14</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="nextFlashcard()">التالي</button>
+        <button type="button" class="btn btn-sm" onclick="flipFlashcard()">اقلب البطاقة</button>
+      </div>
+      <div class="flashcard-stage" id="flashcard-stage" tabindex="0" role="button" onclick="flipFlashcard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}">
+        <span class="dossier-pill" id="fc-badge">سؤال / مصطلح</span>
+        <div class="flashcard-term" id="fc-text"></div>
+        <div class="flashcard-ans" id="fc-hint">اضغط في أي مكان على البطاقة لعرض الإجابة النموذجية</div>
+      </div>
+
+      <h3 class="subhead">2. بنك أسئلة الفاينال التفاعلي (اختر نوع الأسئلة)</h3>
+      <div class="controls-row">
+        <button type="button" class="btn btn-sm btn-pill-active" id="tab-mcq" onclick="switchExamMode('mcq')">اختيار من متعدد (15 سؤال)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tab-tf" onclick="switchExamMode('tf')">صح وخطأ بالتصحيح (12 سؤال)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tab-essay" onclick="switchExamMode('essay')">الأسئلة المقالية وتدريبات الكتاب (12 سؤال بإجاباتها)</button>
+      </div>
+
+      <div id="exam-container"></div>
+
+      <div class="section-complete-bar">
+        <span class="dossier-meta">بالتوفيق في امتحان الفاينال! تم استعراض جميع وحدات الكتاب الثلاث.</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-done-sec-exam" onclick="toggleSectionComplete('sec-exam')">أتممت المراجعة النهائية ✓</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p style="margin: 0 0 0.5rem;"><strong>المصدر العلمي المعتمد:</strong> كتاب «محاضرات في اللغة العربية (1)» — إعداد د/ نورهان محمد رحومة ود/ أمنية محمود عوض الله (2026م). جرى شرح المحتوى وتبسيطه وتنظيمه تعليميًا دون حذف أي قاعدة أو مثال مقرر.</p>
+  <p style="margin: 0; color: var(--secondary); font-weight: 700;">إعداد وتصميم: ملك مصطفى رشاد — كلية الإعلام، الفرقة الأولى (2026/2027) ©</p>
+</footer>
+
+<api-shim></api-shim>
+<script>
+// ==================== DATA DEFINITIONS (Backticks for safety) ====================
+
+const MEDIA_FEATURES = [
+  { n: `01`, t: `الوضوح`, d: `أبرز سمة؛ فالمستمع في الراديو لا يستطيع استرجاع الكلمة لو غمضت عليه، لذا يلزم وضوح اللفظ والجملة والمعنى.` },
+  { n: `02`, t: `الملاءمة`, d: `ملاءمة اللغة للوسيلة والجمهور؛ فالراديو يتوجه للسمع، والصحافة تتوجه للبصر وتخاطب فئات اجتماعية وتعليمية معينة.` },
+  { n: `03`, t: `البساطة`, d: `مخاطبة جمهور واسع باختيار أسهل صياغة تؤدي المعنى الصحيح، والبساطة لا تعني ضعف اللغة أبدًا.` },
+  { n: `04`, t: `الدقة`, d: `مصداقية الإعلام تعتمد على دقة المعلومات والأسماء والأرقام والتواريخ والمصطلحات، واختيار اللفظ بلا زيادة ولا نقص.` },
+  { n: `05`, t: `الموضوعية`, d: `عرض المعلومات بحياد والتمييز بين الخبر والرأي، وتجنب الألفاظ التي تحمل أحكامًا مسبقة أو مبالغات.` },
+  { n: `06`, t: `المعاصرة`, d: `تماشي الكلمات والتراكيب والتعبيرات مع روح العصر واتساقها مع إيقاعه.` },
+  { n: `07`, t: `الجاذبية`, d: `القدرة على الحكي والوصف بطريقة حية مشوقة تجذب الجمهور وتمنع الملل والجفاف.` },
+  { n: `08`, t: `الاختصار`, d: `بسبب المساحة والوقت المحدود للوسيلة، وعدم قدرة الجمهور على المتابعة الطويلة.` },
+  { n: `09`, t: `المرونة`, d: `قدرة اللغة على مخاطبة أكثر من جمهور ومعالجة أكثر من موضوع وقضية.` },
+  { n: `10`, t: `الاتساع`, d: `ثروة مفردات كبيرة تتسع يوميًا بالاتصال الثقافي والترجمة الفورية للمصطلحات الجديدة.` },
+  { n: `11`, t: `القابلية للتطور`, d: `لغة الإذاعة في الثلاثينيات غير الخمسينيات والسبعينيات غير اليوم؛ فهي تتطور وتزيد قدرتها على التعبير والجذب.` },
+  { n: `12`, t: `التأثير والإقناع`, d: `ليست نقلًا للمعلومات فقط، بل تكوين اتجاهات عبر العناوين الجذابة والتعبيرات والصور اللغوية.` },
+  { n: `13`, t: `سلامة اللغة`, d: `سلامتها نحويًا وإملائيًا؛ لأن كثرة الأخطاء تُضعف الفهم وتُقلل ثقة الجمهور في الوسيلة الإعلامية.` }
+];
+
+const PUNCTUATION_DATA = [
+  { mark: `النقطة (.)`, use: `نهاية الفقرة وأواخر الجمل التامة، وبعد المختصرات.`, ex: `رحم الله امرءًا عرف قدر نفسه. / إلى آخره.` },
+  { mark: `الفصلة (،)`, use: `وقفة صغيرة: بين الجمل التامة المتصلة المعنى، بين أنواع الشيء وأقسامه، بعد المنادى، بين القسم وجوابه، وقبل (مثل / نحو).`, ex: `الجهات الأصلية: الشرق، والغرب، والشمال، والجنوب. / يا محمد، .. / والله، لأكتبن الخبر.` },
+  { mark: `الفصلة المنقوطة (؛)`, use: `بين جملتين إحداهما سبب للأخرى (لذلك، لأجل، لذا، من ثمّ، لأن، حيث إن)، وللفصل بين أجزاء رئيسية تحتوي أجزاءً فرعية.`, ex: `فاز الفريق بالكأس؛ لأنه لعب بجد. / سوريا؛ دمشق، لبنان؛ بيروت.` },
+  { mark: `علامة الاستفهام (؟)`, use: `في نهاية الجملة الاستفهامية.`, ex: `ما لونك المفضل؟ من أول الخلفاء الراشدين؟` },
+  { mark: `علامة التعجب (!)`, use: `نهاية جمل الانفعالات النفسية (فرح، حزن، تعجب).`, ex: `يا بشراي! لقد نجحت! / وا أسفاه! / ما أجمل السماء!` },
+  { mark: `النقطتان (:)`, use: `بين القول والمقول، بين الشيء وأقسامه، قبل الأمثلة التوضيحية، وقبل الكلام المفسّر لما قبله.`, ex: `قال حكيم: من وضع نفسه... / أركان الإسلام خمسة: شهادة...` },
+  { mark: `القوسان ( )`, use: `للألفاظ التي ليست من أجزاء الكلام كالجمل المعترضة (وغالبًا يُستعمل بدلها الشرطتان - - اليوم).`, ex: `أبو بكر (رضي الله عنه) أول الخلفاء الراشدين.` },
+  { mark: `الشرطة (-)`, use: `بين الشرط وجوابه عند طول الكلام، وبين العدد والمعدود.`, ex: `الأولى- إذا حدث كذب، الثانية- إذا وعد أخلف.` },
+  { mark: `علامتا التنصيص (" ")`, use: `يوضع بينهما كل كلام يُنقل بنصه وحروفه (آية، حديث، قانون، حكمة).`, ex: `قال تعالى: "نرفع درجات من نشاء وفوق كل ذي علم عليم".` },
+  { mark: `النقاط الأفقية (....)`, use: `للمحذوف (اقتصارًا أو تجنبًا لكلام غير لائق)، أو بدلًا من عبارة «إلى آخره».`, ex: `تعددت الفنون الإعلامية من صحافة وإذاعة....` }
+];
+
+const LOANWORDS = [
+  { w: `بازار`, o: `فارسي`, m: `فارسية انتقلت للتركية ثم العربية وتعني السوق ومحل عرض البضائع` },
+  { w: `بشكير`, o: `فارسي`, m: `أصلها فارسي ومعناها المنشفة` },
+  { w: `بصمة`, o: `تركي`, m: `أصلها تركي (باصماق) وتعني وطأة القدم ثم طبعة الإبهام على الأوراق الرسمية` },
+  { w: `بلكون / بلكونة`, o: `فارسي`, m: `أصلها فارسي وهي الشرفة التي تطل من مبنى` },
+  { w: `بيجاما`, o: `فارسي`, m: `أصلها فارسي (باجامه)` },
+  { w: `بخت`, o: `فارسي`, m: `كلمة فارسية وتعني الحظ` },
+  { w: `بويه`, o: `تركي`, m: `أصلها تركي (بوياغ) وتعني الطلاء` },
+  { w: `خان / خانة`, o: `فارسي`, m: `دخلت في العصور الإسلامية الأولى وتعني المحل أو المنزل أو الفندق (والفندق نفسها ليست عربية)` },
+  { w: `درابزين`, o: `تركي`, m: `أصلها تركي ومعناها مسند أو متكأ السلم أو الكرسي` },
+  { w: `طاسة`, o: `فارسي`, m: `فارسية الأصل وهي وعاء من النحاس للشرب` },
+  { w: `فرمان`, o: `فارسي`, m: `فارسية وتعني أمر رسمي موقع من السلطان` },
+  { w: `فهرس`, o: `فارسي`, m: `أصلها فارسي (فهرست) وتعني قائمة تعرض محتويات كتاب` },
+  { w: `جمرك`, o: `تركي`, m: `أصلها تركي وتعني الضريبة التي تؤخذ على البضائع` },
+  { w: `كانون`, o: `فارسي`, m: `فارسية وتعني موقد النار` },
+  { w: `دوغري`, o: `تركي`, m: `أصلها تركي وتعني المستقيم` },
+  { w: `مهرجان`, o: `فارسي`, m: `أصلها فارسي (أحد أعياد الفرس قديمًا) وتُستخدم الآن كمرادف لاحتفال` },
+  { w: `تليفزيون`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `بوتجاز`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `بالون`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `برنيطة`, o: `أخرى`, m: `أصلها لاتيني` },
+  { w: `بنطلون`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `بوسطة`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `شيك`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `كلونيا`, o: `أخرى`, m: `أصلها ألماني` },
+  { w: `لوكندة`, o: `أخرى`, m: `أصلها إيطالي` },
+  { w: `صابون`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `موبيل`, o: `إنجليزي`, m: `أصلها إنجليزي وتعني المحمول` },
+  { w: `موتسيكل`, o: `إنجليزي`, m: `أصلها إنجليزي (موتورسيكل)` },
+  { w: `بروجكتور`, o: `إنجليزي`, m: `أصلها إنجليزي وتعني جهاز العرض` },
+  { w: `خديوي`, o: `تركي`, m: `أصلها تركي` },
+  { w: `جاكت`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `تيشرت`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `كريم`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `باشا`, o: `تركي`, m: `أصلها تركي` },
+  { w: `بوليس`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `أيس كريم`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `بنك`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `جيب (جيبة)`, o: `أخرى`, m: `أصلها فرنسي` },
+  { w: `جول`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `أكاديمية`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `برفيوم`, o: `إنجليزي`, m: `أصلها إنجليزي` },
+  { w: `تاكسي`, o: `إنجليزي`, m: `أصلها إنجليزي` }
+];
+
+const WRITING_ERRORS = [
+  [`اول`, `أول`], [`اضافة`, `إضافة`], [`لاكن`, `لكن`], [`واللهي`, `والله`], [`دائمن`, `دائمًا`],
+  [`مئة`, `مائة`], [`قرأتو`, `قرأته`], [`لحظه`, `لحظة`], [`ما رائيكم`, `ما رأيكم`], [`إمراءة`, `امرأة`],
+  [`أسئل الله`, `اسأل الله`], [`لا تنسى`, `لا تنسَ`], [`لهو`, `له`], [`نحنو`, `نحن`], [`الله وكبر`, `الله أكبر`],
+  [`أنتي`, `أنتِ`], [`تلفزيون`, `تليفزيون`], [`أولائك`, `أولئك`], [`صورة قرآنية`, `سورة قرآنية`], [`رائي`, `رأي`],
+  [`أسم`, `اسم`], [`مساءاً`, `مساءً`], [`يبدء`, `يبدأ`], [`اللهم صلي`, `اللهم صلِّ`], [`الخطاء`, `الخطأ`],
+  [`ابدن`, `أبدًا`], [`ذيادة`, `زيادة`], [`تساءل (اسم)`, `تساؤل`], [`هاذا`, `هذا`], [`ليسى`, `ليس`],
+  [`صبورة`, `سبورة`], [`سنارة`, `صنارة`], [`أمر (نطق عامي)`, `قمر`], [`الأزبوع`, `الأسبوع`], [`انشاءالله`, `إن شاء الله`]
+];
+
+const SPEECH_ERRORS = [
+  [`بطرمان`, `برطمان`], [`بنزيمة`, `بنزينة`], [`شبّاك (بتشديد الباء)`, `شِباك`], [`خلوق`, `حسن الخلق`],
+  [`استحم`, `تحمّم`], [`مبروك`, `مبارك`], [`لنضة`, `لمبة`], [`هتصل عليك`, `هتصل بيك`],
+  [`السواح`, `السياح`], [`امرأة كسولة`, `امرأة كسلة`], [`الخمسينات`, `الخمسينيات`], [`أسياد القوم`, `سادة القوم`],
+  [`نطر`, `مطر`], [`منطلون`, `بنطلون`], [`حوالي`, `نحو`], [`كرنب`, `كرمب`],
+  [`أجاب على`, `أجاب عن`], [`بدون`, `دون`], [`المشاكل`, `المشكلات`], [`احتار`, `حار`],
+  [`دهسته`, `دعسته`], [`حيث أن`, `حيث إن`], [`ملفت للنظر`, `لافت للنظر`], [`ملغي`, `لاغي (انظر ملاحظة الإعلاميين)`],
+  [`خطوبة`, `خِطبة`], [`مشتريات`, `مشتروات`], [`ضرفة`, `ضلفة`], [`فنجال`, `فنجان`], [`رسومات`, `رسوم`]
+];
+
+const WORD_DIFFS = [
+  { p: `التضاد vs التناقض`, d: `التضاد يكون في الأفعال، أما التناقض فيكون في الأقوال.` },
+  { p: `اللعب vs اللهو`, d: `اللعب غالبًا في زمن الطفولة، واللهو غالبًا في زمن الشباب.` },
+  { p: `الكآبة vs الحزن`, d: `الكآبة تظهر على الوجه، والحزن يظهر في القلب.` },
+  { p: `الإعادة vs التكرار`, d: `الإعادة للمرة الواحدة فقط، والتكرار إعادة الشيء عدة مرات.` },
+  { p: `الجسم vs البدن vs الجسد`, d: `الجسم: الإنسان كاملًا من الرأس للقدمين؛ البدن: ما سوى الرأس مما غلظ وسمن؛ الجسد: البدن بلا روح (الجمادات).` },
+  { p: `جاء vs أتى`, d: `جاء للأمر الذي فيه مشقة («جاء أحمد من الصعيد للقاهرة»)، وأتى للأمر الذي فيه سهولة («أتى محمد إلى المسرح»).` },
+  { p: `البِرّ vs البُرّ vs البَرّ`, d: `البِر (كسر الباء): عمل الخير؛ البُر (ضم الباء): القمح؛ البَر (فتح الباء): الأرض المنبسطة.` },
+  { p: `القَصص vs القِصص`, d: `القَصص (فتح القاف): تُستمد من الواقع والحقيقة؛ القِصص (كسر القاف): تُستمد من الخيال.` },
+  { p: `السؤال vs الاستفهام`, d: `السؤال يجوز عما يعلمه السائل وما لا يعلمه، أما الاستفهام فلا يكون إلا لما يجهله المستفهم أو يشك فيه.` },
+  { p: `العِبرة vs العَبرة`, d: `العِبرة (كسر العين): الموعظة؛ العَبرة (فتح العين): دمعة العين.` },
+  { p: `السماع vs الاستماع vs الإصغاء`, d: `السماع: استقبال الأذن للأصوات بقصد أو دون قصد؛ الاستماع: بانتباه للفهم والاستفادة؛ الإصغاء: يتفاعل معه القلب والمشاعر.` },
+  { p: `يُعتبر vs يُعدّ`, d: `يُعتبر: مأخوذ من أخذ العبرة والعظة؛ أما يُعدّ فمعناه يندرج ضمن شيء.` }
+];
+
+const MEDIA_ERRORS = [
+  [`تخرّج من الجامعة`, `تخرّج في الجامعة`, `الفعل «تخرج» يتعدى بحرف الجر «في» لا «من».`],
+  [`لاغي (أو ملغي حسب الموضع)`, `مُلغًى / مُلغٍ`, `ينبّه الكتاب أن «ألغى» فعل رباعي فلا يجوز اسم الفاعل منه على وزن «فاعل» (لاغي)، والصحيح من الرباعي قلب ياء المضارعة ميمًا مضمومة.`],
+  [`ملفت للنظر`, `لافت للنظر`, `لأن «لفت» فعل ثلاثي واسم الفاعل منه على وزن «فاعل» (لافت).`],
+  [`اللهم صلي على محمد`, `اللهم صلِّ على محمد`, `الفعل «صلى» معتل الآخر بالألف، وفعل الأمر للدعاء يُبنى على حذف حرف العلة.`],
+  [`بلد جميلة`, `بلد جميل`, `لأن كلمة «بلد» مذكرة والصفة تتبع الموصوف.`],
+  [`حيث أنَّ`, `حيث إنَّ`, `يجب كسر همزة «إن» بعد «حيث» دائمًا.`],
+  [`الغير موجود`, `غير الموجود`, `لا تدخل «ال» التعريف على كلمة «غير».`],
+  [`أجاب على السؤال`, `أجاب عن السؤال`, `الفعل أجاب/يجيب/أجب يتعدى بحرف الجر «عن».`],
+  [`اجتمع المخرج مع المذيع`, `اجتمع المخرج والمذيع`, `الاجتماع يقتضي طرفين فأكثر فيعطف بالواو لا بـ «مع».`],
+  [`ينبغي على الإعلامي`, `ينبغي للإعلامي`, `الفعل «ينبغي» يتعدى باللام لا بـ «على».`],
+  [`وقع الأمر صدفة`, `وقع الأمر مصادفة`, `المصدر الصحيح من صادف هو «مصادفة».`],
+  [`برنامج شيّق`, `برنامج شائق`, `لأنه يشوق الجمهور (شاق فهو شائق)، أما شيّق فمعناه مشتاق.`],
+  [`اضطر لإلغاء البرنامج`, `اضطر إلى إلغاء البرنامج`, `الفعل «اضطر» يتعدى بحرف الجر «إلى».`],
+  [`ذهبنا سويًا`, `ذهبنا معًا`, `«سويًا» تعني مستقيمًا أو صحيح البدن، والصواب للمصاحبة «معًا».`],
+  [`شاهدت التلفاز بدون صوت`, `شاهدت التلفاز دون صوت`, `لا تدخل الباء على «دون» في الفصحى.`],
+  [`رأيت نفسَ المشهد`, `رأيت المشهدَ نفسَه`, `كلمة «نفس» للتوكيد المعنوي تأتي بعد المؤكد وتتصل بضمير.`],
+  [`انتهت المشاكل`, `انتهت المشكلات`, `الجمع القياسي لكلمة «مشكلة» هو «مشكلات».`],
+  [`ساهم الرجل في الخير`, `أسهم الرجل في الخير`, `«ساهم» تعني اقترع، و«أسهم» تعني شارك بنصيب.`],
+  [`اختلط الغث بالثمين`, `اختلط الغث بالسمين`, `عكس الغث (النحيف الهزيل) هو السمين، وليس الثمين (الغالي).`],
+  [`نفذ المال مني`, `نفد المال مني`, `نفَد (بالدال) أي انتهى وفني، أما نفَذ (بالذال) فتعني اخترق.`],
+  [`سعدت برؤياك`, `سعدت برؤيتك`, `«الرؤيا» ما يُرى في المنام، أما بالعين في اليقظة فهي «رؤية».`]
+];
+
+const IRAB_SENTENCES = [
+  [
+    { w: `أيُّ`, info: `اسم استفهام مبتدأ مرفوع بالضمة الظاهرة في آخره وهو مضاف.` },
+    { w: `الناسِ`, info: `مضاف إليه مجرور بالكسرة الظاهرة في آخره.` },
+    { w: `تصفو`, info: `فعل مضارع مرفوع بالضمة المقدرة على آخره منع من ظهورها الثقل.` },
+    { w: `مشاربه`, info: `فاعل مرفوع بالضمة الظاهرة وهو مضاف، والهاء ضمير متصل مبني على الضم في محل جر مضاف إليه، والجملة الفعلية (تصفو مشاربه) في محل رفع خبر المبتدأ.` }
+  ],
+  [
+    { w: `لكلِّ`, info: `اللام حرف جر، وكلِّ اسم مجرور باللام وعلامة جره الكسرة الظاهرة وهو مضاف.` },
+    { w: `شيءٍ`, info: `مضاف إليه مجرور بالكسرة الظاهرة، والجار والمجرور (لكل شيء) شبه جملة في محل رفع خبر مقدم.` },
+    { w: `نقصانُ`, info: `مبتدأ مؤخر مرفوع بالضمة الظاهرة في آخره.` }
+  ],
+  [
+    { w: `رُبَّ`, info: `حرف جر شبيه بالزائد مبني على الفتح.` },
+    { w: `مَنْ`, info: `اسم نكرة بمعنى إنسان مبني على السكون في محل رفع مبتدأ.` },
+    { w: `أنضجتَ`, info: `فعل ماضٍ مبني على السكون، والتاء ضمير متصل مبني على الفتح في محل رفع فاعل.` },
+    { w: `غيظًا`, info: `تمييز منصوب بالفتحة الظاهرة في آخره.` },
+    { w: `قلبَه`, info: `مفعول به منصوب بالفتحة وهو مضاف، والهاء في محل جر مضاف إليه، والجملة في محل رفع نعت لـ (مَنْ).` }
+  ],
+  [
+    { w: `ضُرِبَ`, info: `فعل ماضٍ مبني للمجهول مبني على الفتحة الظاهرة.` },
+    { w: `الولدُ`, info: `نائب فاعل مرفوع بالضمة الظاهرة في آخره.` },
+    { w: `أكلتُ`, info: `فعل ماضٍ مبني على السكون، والتاء ضمير متصل مبني على الضم في محل رفع فاعل.` },
+    { w: `التفاحةَ`, info: `مفعول به منصوب بالفتحة الظاهرة في آخره.` }
+  ]
+];
+
+const MINI_QUIZZES = {
+  'q-sec-01': [
+    { q: `عرّف ابن جني اللغة بأنها:`, opts: [`كلمات مكتوبة فقط`, `أصوات يعبر بها كل قوم عن أغراضهم`, `قواعد نحوية جامدة`, `إشارات صامتة`], a: 1, exp: `ابن جني أكد على الطبيعة الصوتية للغة ووظيفتها الاجتماعية وأن لكل قوم لغتهم.` },
+    { q: `المستوى اللغوي المستخدم في الصحافة ووسائل الإعلام بوجه عام هو المستوى:`, opts: [`التذوق الفني الجمالي`, `العلمي النظري التجريبي`, `الاجتماعي العادي`, `الفلسفي المجرد`], a: 2, exp: `المستوى الثالث هو الاجتماعي العادي، والمستخدم في الصحافة ووسائل الإعلام.` }
+  ],
+  'q-sec-02': [
+    { q: `يُعد استخدام «الفرانكوآراب» وشيوع الأخطاء في مواقع التواصل من:`, opts: [`التحديات الخارجية`, `التحديات الداخلية`, `مميزات اللغة`, `المستوى الجمالي`], a: 1, exp: `لأنها نابعة من داخل المجتمع وأزمته الحضارية ودعوات استبدال الفصحى.` },
+    { q: `شبه الكتاب التزام الإعلاميين بقواعد اللغة بأنه يضبط التطور اللغوي ليصبح مثل:`, opts: [`البحر الهائج`, `الجبل الراسي`, `النهر تدفقًا ونماءً`, `السحابة العابرة`], a: 2, exp: `التزام القائمين على الإعلام يضبط التطور اللغوي ليصبح مثل النهر تدفقًا ونماءً.` }
+  ],
+  'q-sec-03': [
+    { q: `سُميت لغة الإعلام بـ «فصحى العصر» لأنها:`, opts: [`مقتبسة من الإنجليزية`, `تجمع صحة الفصحى ووضوح العامية وبساطتها`, `تستخدم العامية السوقية فقط`, `مقصورة على الشعر`], a: 1, exp: `فصحى العصر جامعة لصحة الفصحى وسلامتها ووضوح العامية وبساطتها.` },
+    { q: `أبرز سمات لغة الإعلام لأن المستمع في الراديو لا يسترجع ما غمض منه:`, opts: [`الإطالة`, `الوضوح`, `الغموض`, `الزخرفة`], a: 1, exp: `الوضوح هو أبرز سمات لغة الإعلام خاصة في الوسائل المسموعة كالراديو.` }
+  ],
+  'q-sec-04': [
+    { q: `نضع بين الجملتين اللتين تكون إحداهما سببًا لحدوث الأخرى:`, opts: [`النقطة (.)`, `الفصلة المنقوطة (؛)`, `علامة التعجب (!)`, `النقطتان (:)`], a: 1, exp: `الفصلة المنقوطة توضع بين السبب والنتيجة وقبل «لأن، لذا، لذلك».` },
+    { q: `أي من المواضع الآتية لا يجوز الوقف فيه بأي حال؟`, opts: [`بعد المنادى`, `بين القول والمقول`, `بين المضاف والمضاف إليه`, `قبل الجملة الاعتراضية`], a: 2, exp: `يُمنع الوقف بين المتلازمين كالمضاف والمضاف إليه، والصفة والموصوف، والفعل وفاعله.` }
+  ],
+  'q-sec-05': [
+    { q: `كلمة «فرمان» بمعنى أمر رسمي موقع من السلطان أصلها:`, opts: [`إنجليزي`, `فارسي`, `إيطالي`, `فرنسي`], a: 1, exp: `فرمان وفهرس وطاسة وبشكير وبازار ومهرجان كلها من أصل فارسي.` },
+    { q: `كلمة «لوكندة» أصلها إيطالي، بينما «كلونيا» أصلها:`, opts: [`فرنسي`, `ألماني`, `تركي`, `لاتيني`], a: 1, exp: `كلونيا أصلها ألماني، وبرنيطة لاتيني، وجيبة فرنسي، ولوكندة إيطالي.` }
+  ],
+  'q-sec-06': [
+    { q: `الجملة الصواب إملائيًا ونحويًا مما يلي هي:`, opts: [`اللهم صلي على محمد`, `لا تنسى المذاكرة`, `تخرّج الطالب في كلية الإعلام`, `ساهم الرجل بمبلغ كبير`], a: 2, exp: `تخرج يتعدى بـ «في»، والصواب: صلِّ، لا تنسَ، أسهم الرجل.` },
+    { q: `الفرق بين «نفَد» بالدال و«نفَذ» بالذال هو أن «نفَد» تعني:`, opts: [`اخترق`, `انتهى وفني`, `استمر`, `تضاعف`], a: 1, exp: `نفد المال بالدال أي انتهى وفني، أما نفذ بالذال فتعني اخترق.` }
+  ],
+  'q-sec-07': [
+    { q: `كل الكلمات الآتية مبنية ما عدا:`, opts: [`هؤلاء`, `الذي`, `هذان`, `سيبويه`], a: 2, exp: `أسماء الإشارة مبنية عدا (هذان، هاتان) والأسماء الموصولة مبنية عدا (اللذان، اللتان) فتعرب إعراب المثنى.` },
+    { q: `علامة بناء الفعل الماضي «كتبْتُ» هي:`, opts: [`الفتح`, `السكون`, `الضم`, `حذف النون`], a: 1, exp: `يبنى الماضي على السكون إذا اتصل به ضمير رفع متحرك مثل تاء الفاعل.` }
+  ],
+  'q-sec-08': [
+    { q: `في جملة «نُوقِش الموضوعُ»، كلمة «الموضوعُ» تعرب:`, opts: [`فاعل مرفوع`, `نائب فاعل مرفوع`, `مفعول به منصوب`, `مبتدأ مؤخر`], a: 1, exp: `الفعل نوقش مبني للمجهول (ضم أوله وكسر ما قبل آخره وقلبت ألف ناقش واوًا)، والموضوع نائب فاعل مرفوع.` },
+    { q: `جملة «في الاستوديو مذيعٌ» جاز فيها مجيء المبتدأ نكرة لأنه:`, opts: [`موصوف`, `من ألفاظ العموم`, `تأخر المبتدأ النكرة عن الخبر شبه الجملة`, `دال على الدعاء`], a: 2, exp: `تقدم الخبر شبه الجملة (في الاستوديو) وتأخر المبتدأ النكرة (مذيع).` }
+  ],
+  'q-sec-09': [
+    { q: `الخبر مع أفعال الشروع (بدأ، جعل، أخذ، طفق):`, opts: [`يجب اقترانه بـ «أن»`, `يجوز اقترانه بـ «أن»`, `يمتنع اقترانه بـ «أن»`, `يأتي مفردًا منصوبًا`], a: 2, exp: `يمتنع دخول «أن» على خبر أفعال الشروع، ويجب مع عسى، ويجوز مع كاد وأوشك.` },
+    { q: `الصواب في جملة «إنَّ في هذه المشكلة ... من الناس»:`, opts: [`اتجاهان`, `اتجاهين`, `اتجاهٌ`, `متجهون`], a: 1, exp: `لأنها اسم «إنَّ» المؤخر منصوب بالياء لأنه مثنى.` }
+  ],
+  'q-sec-10': [
+    { q: `الفرق بين «لم» و«لمّا» في جزم المضارع أن المنفي بـ «لمّا»:`, opts: [`يستحيل حدوثه`, `يمكن حدوثه لاحقًا في المستقبل`, `ينصب الفعل`, `لا يدخل على المضارع`], a: 1, exp: `الفعل المنفي بـ «لم» يستحيل حدوثه مثل (لم يلد)، أما بـ «لمّا» فيمكن حدوثه مستقبلًا.` },
+    { q: `اسم الشرط الوحيد المعرب بين أسماء الشرط هو:`, opts: [`مَنْ`, `مهما`, `أيّ`, `أينما`], a: 2, exp: `جميع أسماء الشرط مبنية ما عدا «أيّ» فهي معربة وتلازم الإضافة.` }
+  ],
+  'q-sec-11': [
+    { q: `في جملة «جلستُ والقمرَ»، كلمة «القمرَ» تعرب:`, opts: [`اسم معطوف مرفوع`, `مفعول معه منصوب`, `مفعول به منصوب`, `ظرف مكان`], a: 1, exp: `الواو هنا واو المعية بمعنى «مع» (القمر لا يشارك في الجلوس) فما بعدها مفعول معه منصوب.` },
+    { q: `لو سُئلت بـ «ألم يعلق المذيع؟» وأردت الإثبات (أنه علّق فعلًا) فتجيب بـ:`, opts: [`نعم`, `لا`, `بلى`, `كلّا`], a: 2, exp: `الجملة الاستفهامية المنفية يُجاب عنها إثباتًا بـ «بلى» ونفيًا بـ «نعم».` }
+  ],
+  'q-sec-12': [
+    { q: `تشابه لفظين في النطق أو الكتابة مع اختلاف المعنى يُسمى:`, opts: [`طباقًا`, `سجعًا`, `جناسًا`, `مقابلة`], a: 2, exp: `الجناس تشابه في اللفظ واختلاف في المعنى، والطباق لفظان متضادان، والسجع توافق أواخر الجمل.` },
+    { q: `إصدار حكم معلل على جوانب القوة والضعف في النص مستندًا لشواهد هو:`, opts: [`التلخيص`, `التحليل`, `النقد الأدبي`, `الإرشاد المسرحي`], a: 2, exp: `التلخيص عرض الأفكار باختصار، التحليل تفسير البناء، والنقد تقويم معلل بشواهد.` }
+  ]
+};
+
+const FLASHCARDS = [
+  { q: `تعريف اللغة عند ابن جني`, a: `«حدُّ اللغة أصواتٌ يعبر بها كل قوم عن أغراضهم» — يؤكد الطبيعة الصوتية، الوظيفة الاجتماعية، والانتماء المجتمعي.` },
+  { q: `مسميات لغة الإعلام الخمسة`, a: `1. اللغة الثالثة | 2. فصحى العصر | 3. اللغة العربية الجديدة | 4. النثر العملي | 5. اللغة البسيطة والواضحة.` },
+  { q: `حكم «أن» مع كاد وأخواتها`, a: `المقاربة (كاد، كرب، أوشك): يجوز | الرجاء (عسى): يجب | الشروع (بدأ، جعل، أخذ، طفق): يمتنع.` },
+  { q: `الفرق بين «اللام المزحلقة» و«لام الجحود»`, a: `المزحلقة تدخل على خبر إنَّ للتوكيد (إن المذيع لمتميز)، أما لام الجحود فتسبق بكون منفي وتنصب المضارع (ما كان المؤمن ليكذبَ).` },
+  { q: `الفرق بين «ما الكافة» و«ما الموصولة» مع إنَّ`, a: `الكافة تتصل بإنّ (إنما) فتبطل عملها وتدخل على الاسمية والفعلية؛ الموصولة تنفصل عنها (إن ما) وتكون اسمها بمعنى الذي.` },
+  { q: `الفرق بين واو العطف وواو المعية`, a: `واو العطف تفيد المشاركة ويتبع ما بعدها ما قبلها إعرابًا؛ واو المعية تفيد المصاحبة فقط وما بعدها مفعول معه منصوب دائمًا.` },
+  { q: `متى يُبنى الفعل المضارع؟`, a: `في حالتين فقط: على الفتح إذا اتصلت به نون التوكيد (والله لتذيعنَّ)، وعلى السكون إذا اتصلت به نون النسوة (المذيعات يعلقنَ).` },
+  { q: `الفرق بين السماع والاستماع والإصغاء`, a: `السماع: استقبال الصوت بقصد أو دون قصد؛ الاستماع: بانتباه للفهم؛ الإصغاء: تفاعل القلب والمشاعر مع الحديث.` },
+  { q: `الفرق بين القَصص والقِصص / العِبرة والعَبرة`, a: `القَصص (بالفتح): من الواقع، القِصص (بالكسر): من الخيال | العِبرة (بالكسر): الموعظة، العَبرة (بالفتح): دمعة العين.` },
+  { q: `الفرق بين «لا النافية للجنس» و«إنَّ»`, a: `كلاهما ينصب الاسم ويرفع الخبر، لكن «لا النافية للجنس» تنفي الخبر عن الجنس كله ويشترط أن يكون اسمها وخبرها نكرتين.` },
+  { q: `شروط المفعول لأجله الخمسة`, a: `1. مصدر، 2. قلبي، 3. متحد في الزمن والفاعل مع الفعل، 4. مخالف للفظ الفعل، 5. يفيد التعليل (إجابة لماذا).` },
+  { q: `الفرق بين التلخيص والتحليل والنقد`, a: `التلخيص: عرض الفكرة باختصار | التحليل: تفسير كيفية عمل اللغة والصور | النقد: تقييم معلل لقوة وضعف النص بشواهد.` },
+  { q: `صياغة المبني للمجهول من الأجوف والناقص`, a: `ذاع ← ذِيع، قضى ← قُضِي (ماضٍ) | يذيع ← يُذاع، يقضي ← يُقضى (مضارع).` },
+  { q: `خطأ «من قِبل / بواسطة» مع المبني للمجهول`, a: `العربية تحذف الفاعل عند البناء للمجهول لأسباب بلاغية، واستخدام «من قبل/بواسطة» تأثر غير عربي بـ by الإنجليزية و par الفرنسية.` }
+];
+
+const EXAM_MCQ = [
+  { q: `1. يُقصد بميزة «التخفيف» في اللغة العربية أن:`, opts: [`كلماتها لا تتغير`, `غالبية مفرداتها من أصل ثلاثي ثم رباعي ثم خماسي وسداسي`, `تخلو من الترادف`, `حروفها ساكنة`], a: 1, exp: `التخفيف يعني أن الأصل الثلاثي هو الغالب ثم الرباعي فالأعلى.` },
+  { q: `2. تفعيل أنشطة المجامع اللغوية ومراكز التعريب وترويج المصطلحات إعلاميًا هو الخطوة رقم ... لإعادة العربية لعهدها:`, opts: [`الأولى`, `الرابعة`, `السابعة`, `التاسعة`], a: 1, exp: `الخطوة الرابعة في المنهج هي إنتاج المصطلحات ومتابعة المجامع وتوظيفها إعلاميًا.` },
+  { q: `3. ظهرت تسمية «النثر العملي» للغة الإعلام مع ظهور:`, opts: [`الشعر الجاهلي`, `المسرح`, `الصحافة`, `السينما`], a: 2, exp: `ظهر مسمى النثر العملي مع ظهور الصحافة لأنه وسط بين النثر الفني والعادي.` },
+  { q: `4. توضع علامة الترقيم (:) النقطتان الرأسيتان في جميع المواضع الآتية ما عدا:`, opts: [`بين القول والمقول`, `بين الشيء وأقسامه`, `بين جملتين إحداهما سبب للأخرى`, `قبل الأمثلة التوضيحية`], a: 2, exp: `بين السبب والنتيجة توضع الفصلة المنقوطة (؛).` },
+  { q: `5. الكلمة التي أصلها تركي من الكلمات الآتية هي:`, opts: [`فهرس`, `بصمة`, `صابون`, `برنيطة`], a: 1, exp: `بصمة (باصماق) وبويه ودرابزين وجمرك ودوغري وخديوي وباشا من أصل تركي.` },
+  { q: `6. الجملة الصواب لغويًا بين الجمل الآتية هي:`, opts: [`أجاب المذيع على السؤال`, `ينبغي على الإعلامي الصدق`, `شاهدت التلفاز دون صوت`, `رأيت نفس المشهد`], a: 2, exp: `الصواب: أجاب عن، ينبغي لـ، المشهد نفسه، ودون صوت (بدون باء).` },
+  { q: `7. في قوله تعالى «الحمد لله رب العالمين»، كلمة «العالمين» تُعد:`, opts: [`جمع مذكر سالم حقيقي`, `ملحقًا بجمع المذكر السالم`, `جمع تكسير`, `اسم إشارة`], a: 1, exp: `لأن مفردها «عالَم» غير عاقل ففقدت شرط العاقل.` },
+  { q: `8. الفعل الأمر «ادعُ» مبني على:`, opts: [`السكون`, `الفتح`, `حذف حرف العلة`, `حذف النون`], a: 2, exp: `لأن مضارعه «يدعو» معتل الآخر، والأمر يبنى على ما يجزم به مضارعه.` },
+  { q: `9. «عسى الصحفي ... بالجائزة» — الاختيار الصحيح:`, opts: [`يفوز`, `أن يفوزَ`, `فائزًا`, `فوزًا`], a: 1, exp: `يجب دخول «أن» على خبر «عسى» لأنه من أفعال الرجاء.` },
+  { q: `10. في جملة «ليس الخبرُ بصادقٍ»، الباء في «بصادق» هي:`, opts: [`حرف جر أصلي`, `حرف عطف`, `باء زائدة يكثر استعمالها مع خبر ليس`, `حرف شرط`], a: 2, exp: `يكثر استعمال الباء الزائدة مع خبر «ليس» لتوكيد النفي.` },
+  { q: `11. «ما كان المؤمنُ ليكذبَ» — نوع اللام في «ليكذب» وإعراب الفعل بعدها:`, opts: [`لام التعليل ومضارع مرفوع`, `لام الجحود ومضارع منصوب`, `لام الأمر ومضارع مجزوم`, `اللام المزحلقة`], a: 1, exp: `سُبقت بكون منفي (ما كان) فهي لام الجحود وتنصب المضارع.` },
+  { q: `12. «كم عدد الكتاب الفائزين؟» — التصويب النحوي لهذه العبارة هو:`, opts: [`كم عددًا للكتاب؟`, `ما عددُ الكتّاب الفائزين؟`, `هل عدد الكتّاب؟`, `كيف عدد الكتّاب؟`], a: 1, exp: `لا يُجمع بين «كم» و«عدد» لأن «كم» نفسها سؤال عن العدد؛ فنستبدلها بـ «ما عدد» أو نقول «كم كاتبًا».` },
+  { q: `13. الجملة التي تشتمل على «مفعول به ضمير منفصل» هي:`, opts: [`أكرمنا المعلمُ`, `إياك نعبد`, `أذاع الصحفي الخبرَ`, `جاء الذي نجح`], a: 1, exp: `إياي، إيانا، إياك، إياه... ضمائر منفصلة مبنية في محل نصب مفعول به.` },
+  { q: `14. قولنا «العلمُ نورٌ» هو تشبيه:`, opts: [`مفصل`, `بليغ`, `استعارة مكنية`, `مجاز مرسل`], a: 1, exp: `التشبيه البليغ حُذفت منه الأداة ووجه الشبه فزاد قوة وإيجازًا.` },
+  { q: `15. قول الصحفي «قرأتُ لطه حسين» يُعد في البلاغة:`, opts: [`تشبيهًا بليغًا`, `استعارة`, `مجازًا مرسلًا`, `طباقًا`], a: 2, exp: `استعمل اسم الكاتب وأراد كتابًا من كتبه، لعلاقة غير المشابهة (مجاز مرسل).` }
+];
+
+const EXAM_TF = [
+  { q: `1. «في» حرف عطف، و«رأى» فعل مضارع.`, ans: false, exp: `خطأ — «في» حرف جر، و«رأى» فعل ماضٍ (من تدريبات الكتاب ص 83).` },
+  { q: `2. كلمة «أولو» في «وما يذكر إلا أولو الألباب» ملحقة بجمع المذكر السالم لأنه ليس لها مفرد من لفظها.`, ans: true, exp: `صح — تفقد شرط وجود مفرد من لفظها فتُلحق به.` },
+  { q: `3. «هذان» و«هاتان» و«اللذان» و«اللتان» أسماء معربة تعرب إعراب المثنى.`, ans: true, exp: `صح — تُرفع بالألف وتُنصب وتُجر بالياء، بينما باقي أسماء الإشارة والموصولة مبنية.` },
+  { q: `4. يجوز الوقف بين الفعل والفاعل أو بين الصفة والموصوف لإعطاء نفس للمذيع.`, ans: false, exp: `خطأ — لا يجوز الوقف في هذه المواضع بأي حال من الأحوال.` },
+  { q: `5. الفرق بين الترجي والتمني أن الترجي (لعل) للأمور المستحيلة، والتمني (ليت) للمحتملة.`, ans: false, exp: `خطأ — العكس هو الصحيح: الترجي (لعل) للأمور المحتملة، والتمني (ليت) للمستحيلة أو كالمستحيلة.` },
+  { q: `6. إذا دخلت «ما» الزائدة الكافة على «إنَّ» وأخواتها فإنها تكفّها عن العمل وتتيح دخولها على الفعلية.`, ans: true, exp: `صح — مثل «إنما يبدعُ المخرجُ» لأنها صارت غير مختصة بالاسمية.` },
+  { q: `7. لا يُجوز استعمال «أم» مع حرف الاستفهام «هل» في الفصحى.`, ans: true, exp: `صح — تُستعمل «أم» مع الهمزة فقط (أحضر المذيع أم المخرج؟).` },
+  { q: `8. يُقبل قولنا «عاد الولدُ نومًا» باعتبار «نومًا» مفعولًا لأجله.`, ans: false, exp: `خطأ — النوم مصدر لفعل غير قلبي (من أفعال الجوارح لا الحواس الباطنة).` },
+  { q: `9. في جملة «المطرُ ساقطٌ»، تدل الجملة الاسمية على الثبوت بينما الفعلية على التجدد.`, ans: true, exp: `صح — لأن الاسم ثابت والفعل مقترن بالزمن المتجدد.` },
+  { q: `10. في عبارة «اختلط الغث بالثمين»، الصواب هو «بالسمين» لا «بالثمين».`, ans: true, exp: `صح — لأن الغث هو النحيف الهزيل وعكسه السمين.` },
+  { q: `11. الجملة «هل أصبحت جاهزًا لحماية بياناتك؟» تُعد أسلوبًا خبريًا.`, ans: false, exp: `خطأ — الاستفهام من صور الأسلوب الإنشائي (لا يحتمل الصدق والكذب).` },
+  { q: `12. البلاغة تعني دائمًا استخدام الكلمات الغريبة والزخرفة اللفظية الكثيرة.`, ans: false, exp: `خطأ — البلاغة هي اختيار التعبير المناسب للموقف، وقد تكون الجملة البسيطة أبلغ.` }
+];
+
+const EXAM_ESSAY = [
+  {
+    q: `1. أجب كما هو مطلوب (من تدريبات الكتاب ص 86): أ) محمد كريمُ الخُلُقِ (اجعل الخبر المفرد جملة). ب) يحبُّ الأولادُ اللعبَ (اجعل الفاعل مبتدأ وأعرب الخبر).`,
+    a: `أ) محمدٌ خُلُقُه كريمٌ (أو: محمدٌ يَكْرُمُ خُلُقُه).<br>ب) الأولادُ يحبونَ اللعبَ — «يحبون»: فعل مضارع مرفوع بثبوت النون والواو فاعل، «اللعبَ»: مفعول به منصوب، والجملة الفعلية (يحبون اللعب) في محل رفع خبر المبتدأ.`
+  },
+  {
+    q: `2. حوّل المصدر المؤول إلى مصدر صريح وبيّن الخبر (من تدريبات الكتاب ص 86): أ) أنْ تُدَخّنَ خطرٌ على صحتك. ب) في رأيي أنه مخلصٌ.`,
+    a: `أ) <strong>تدخينُكَ</strong> خطرٌ على صحتك (الخبر: خطرٌ — خبر مفرد مرفوع).<br>ب) في رأيي <strong>إخلاصُه</strong> (شبه الجملة «في رأيي» خبر مقدم، والمصدر الصريح «إخلاصه» مبتدأ مؤخر).`
+  },
+  {
+    q: `3. أجب كما هو مطلوب (تدريبات الكتاب ص 86): أ) أختُه جميلةُ الخطِّ (اجعل الخبر المفرد جملة). ب) هذا الأستاذُ أفكارُه عميقةٌ (اجعل الخبر الجملة مفردًا). ج) ترضعُ الأمُّ ابنَها (اجعل الفاعل مبتدأ واجمعه ثم أعرب الخبر).`,
+    a: `أ) أختُه خطُّها جميلٌ.<br>ب) هذا الأستاذُ عميقُ الأفكارِ.<br>ج) الأمهاتُ يُرضعْنَ أبناءَهُنَّ — «يرضعْنَ»: فعل مضارع مبني على السكون لاتصاله بنون النسوة، والنون ضمير متصل في محل رفع فاعل، والجملة الفعلية في محل رفع خبر المبتدأ.`
+  },
+  {
+    q: `4. أعرب الجملتين الآتيتين إعرابًا تامًا: (أ) إنَّ العملَ عبادةٌ. (ب) هذا مذيعٌ / انظرْ إلى هاتين المذيعتين.`,
+    a: `أ) إنَّ: حرف توكيد ونصب؛ العملَ: اسم إن منصوب بالفتحة الظاهرة؛ عبادةٌ: خبر إن مرفوع بالضمة الظاهرة.<br>ب) هذا: الهاء للتنبيه، ذا: اسم إشارة مبني على السكون في محل رفع مبتدأ، مذيعٌ: خبر مرفوع بالضمة. | انظرْ: فعل أمر مبني على السكون والفاعل مستتر (أنت)، إلى: حرف جر، هاتين: اسم إشارة مجرور بالياء لأنه مثنى، المذيعتين: بدل مجرور بالياء.`
+  },
+  {
+    q: `5. اذكر نوع كل كلمة في الفقرة الآتية (تدريب الكتاب ص 84): «نحاول أن نقدم النحو في صورة أغنية لعل الطالب لو قرأ الأغنية أو سمع شيئًا من الكلمات يشعر أن الأمر سهل».`,
+    a: `نحاول (فعل مضارع)، أن (حرف مصدري ونصب)، نقدم (فعل مضارع)، النحو (اسم)، في (حرف جر)، صورة (اسم)، أغنية (اسم)، لعل (حرف ناسخ)، الطالب (اسم)، لو (حرف شرط)، قرأ (فعل ماضٍ)، الأغنية (اسم)، أو (حرف عطف)، سمع (فعل ماضٍ)، شيئًا (اسم)، من (حرف جر)، الكلمات (اسم)، يشعر (فعل مضارع)، أن (حرف ناسخ)، الأمر (اسم)، سهل (اسم).`
+  },
+  {
+    q: `6. حوّل الجملة «راجعَ المحررُ التقريرَ» إلى المبني للمجهول، وبيّن نائب الفاعل. وما إعراب «المعلوماتِ» في «إنَّ المعلوماتِ المنشورةَ لم تكن مكتملةً»؟`,
+    a: `المبني للمجهول: <strong>رُوجِعَ التقريرُ</strong> (التقريرُ: نائب فاعل مرفوع بالضمة الظاهرة).<br>إعراب «المعلوماتِ»: اسم إنَّ منصوب وعلامة نصبه <strong>الكسرة</strong> الظاهرة نيابة عن الفتحة لأنه جمع مؤنث سالم.`
+  },
+  {
+    q: `7. أعرب كلمة «القانونَ» في جملة «لا تتجاوزِ القانونَ»، ووضّح سبب جزم الفعل قبلها.`,
+    a: `«لا» ناهية جازمة، «تتجاوزِ»: فعل مضارع مجزوم بالسكون (وحُرك بالكسر لالتقاء الساكنين) والفاعل ضمير مستتر تقديره أنت؛ «القانونَ»: مفعول به منصوب وعلامة نصبه الفتحة الظاهرة.`
+  },
+  {
+    q: `8. أدخل فعلًا ناسخًا (كان) مرة وحرفًا ناسخًا (إنَّ) مرة أخرى على الجملة: «الصحفيون متميزون» وغيّر ما يلزم.`,
+    a: `مع كان: <strong>كان الصحفيون متميزين</strong> (اسم كان مرفوع بالواو، خبر كان منصوب بالياء).<br>مع إنَّ: <strong>إنَّ الصحفيين متميزون</strong> (اسم إن منصوب بالياء، خبر إن مرفوع بالواو).`
+  },
+  {
+    q: `9. قارن بين واو العطف وواو المعية من حيث المعنى والحكم الإعرابي للاسم الواقع بعدها، مع مثال لكل منهما.`,
+    a: `<strong>واو العطف:</strong> تفيد المشاركة بين ما قبلها وما بعدها، والاسم بعدها (معطوف) يتبع ما قبله في الإعراب، مثل: جلس المعلمُ والطالبُ.<br><strong>واو المعية:</strong> تفيد المصاحبة لا المشاركة، والاسم بعدها (مفعول معه) منصوب دائمًا، مثل: جلستُ والقمرَ.`
+  },
+  {
+    q: `10. ما الفرق بين «الجسم» و«البدن» و«الجسد»؟ وبين «التضاد» و«التناقض»؟`,
+    a: `الجسم: الإنسان كاملًا من الرأس إلى القدمين؛ البدن: ما سوى الرأس مما غلظ وسمن؛ الجسد: البدن بلا روح (الجمادات).<br>التضاد: يكون في الأفعال؛ والتناقض: يكون في الأقوال.`
+  },
+  {
+    q: `11. اكتب خبرًا صحفيًا دقيقًا ومحايدًا من وقائع مسرحية «محاكمة خبر كاذب» بدون تهويل، واذكر الدروس المهنية منها.`,
+    a: `نموذج خبر محايد: «عقدت هيئة المحكمة جلسة للنظر في واقعة نشر صحفي لخبر غير موثق عبر وسائل التواصل الاجتماعي دون التحقق من مصدر رسمي، مما ألحق ضررًا معنويًا بأحد المواطنين. وألزمت المحكمة الصحفي بنشر تصحيح واعتذار رسمي في الوسيلة ذاتها، مؤكدة أن المهنية الإعلامية تُقاس بدقة المعلومة وموثوقية المصدر لا بسرعة النشر». الدروس: التحقق من المصادر، الفصل بين الخبر والرأي، والشجاعة في الاعتذار والتصحيح.`
+  },
+  {
+    q: `12. اكتب فقرة نقدية قصيرة عن مشهد «بين الأمر والحق» توضح فيه الفكرة وبناء الحوار والحكم النقدي المعلل.`,
+    a: `يعالج المشهد قضية الصراع بين سلطة الحاكم وسيادة القانون، ويعتمد على حوار فصيح مركز بين الحاكم والقاضي والمستشار. ويتضح ذلك في عبارة المستشار: «إن قوة الدولة لا تُقاس بقدرة الحاكم على إصدار الأوامر، بل بقدرته على إقامة العدل» التي تؤسس لمفهوم المسؤولية. ومن نقاط القوة تدرج الحوار المنطقي نحو الإقناع، وإن كان بالإمكان تعزيز البعد الدرامي بإضافة إرشادات مسرحية تصف انفعالات الحاكم وحركته على الخشبة.`
+  }
+];
+
+// ==================== APPLICATION STATE ====================
+let appState = {
+  completedSections: [],
+  quizAnswers: {}, // { 'quizId-qIdx': selectedOptIdx }
+  examAnswers: {}, // { 'mcq-0': optIdx, 'tf-0': true/false }
+  fcIndex: 0,
+  fcFlipped: false,
+  examMode: 'mcq'
+};
+
+const STORAGE_KEY = 'arabic_final_review_state_v1';
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Graceful no-op outside host
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    // Ignore storage quota/privacy errors
+  }
+}
+
+// ==================== RENDERERS ====================
+
+function renderMediaFeatures() {
+  const el = document.getElementById('media-features-grid');
+  if (!el) return;
+  el.innerHTML = MEDIA_FEATURES.map(f => `
+    <div class="concept-card">
+      <span class="index-num">${f.n}</span>
+      <h4 class="concept-title">${f.t}</h4>
+      <p class="concept-desc">${f.d}</p>
+    </div>
+  `).join('');
+}
+
+function renderPunctuationTable() {
+  const el = document.getElementById('punctuation-table-wrap');
+  if (!el) return;
+  el.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>العلامة</th>
+          <th>مواضع استخدامها</th>
+          <th>أمثلة المنهج</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${PUNCTUATION_DATA.map(row => `
+          <tr>
+            <td><strong>${row.mark}</strong></td>
+            <td>${row.use}</td>
+            <td>${row.ex}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderLoanwords() {
+  const tbody = document.getElementById('loanwords-tbody');
+  const searchEl = document.getElementById('loan-search');
+  const originEl = document.getElementById('loan-origin');
+  if (!tbody || !searchEl || !originEl) return;
+
+  const q = searchEl.value.trim();
+  const origin = originEl.value;
+  const filtered = LOANWORDS.filter(item => {
+    const matchOrigin = origin === 'all' || item.o === origin;
+    const matchSearch = !q || item.w.includes(q) || item.m.includes(q) || item.o.includes(q);
+    return matchOrigin && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3">لا توجد كلمات مطابقة لبحثك — جرّب مسح مربع البحث أو تغيير اللغة.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => `
+    <tr>
+      <td><strong>${item.w}</strong></td>
+      <td><span class="example-chip" style="margin-top:0;">${item.o === 'أخرى' ? 'أوروبي / قديم' : item.o}</span></td>
+      <td>${item.m}</td>
+    </tr>
+  `).join('');
+}
+
+function renderErrorsSection() {
+  const container = document.getElementById('errors-dynamic-container');
+  const searchEl = document.getElementById('err-search');
+  const catEl = document.getElementById('err-cat');
+  if (!container || !searchEl || !catEl) return;
+
+  const q = searchEl.value.trim();
+  const cat = catEl.value;
+  let html = ``;
+
+  if (cat === 'all' || cat === 'writing') {
+    const rows = WRITING_ERRORS.filter(r => !q || r[0].includes(q) || r[1].includes(q));
+    if (rows.length) {
+      html += `<h3 class="subhead">أولًا: الأخطاء الشائعة في الكتابة (${rows.length})</h3>
+      <div class="table-wrap"><table><thead><tr><th>الكتابة الخطأ</th><th>الصواب</th><th>الكتابة الخطأ</th><th>الصواب</th></tr></thead><tbody>`;
+      for (let i = 0; i < rows.length; i += 2) {
+        const a = rows[i];
+        const b = rows[i + 1];
+        html += `<tr>
+          <td><span class="bad-word">${a[0]}</span></td><td><span class="good-word">${a[1]}</span></td>
+          <td>${b ? `<span class="bad-word">${b[0]}</span>` : ''}</td><td>${b ? `<span class="good-word">${b[1]}</span>` : ''}</td>
+        </tr>`;
+      }
+      html += `</tbody></table></div>`;
+    }
+  }
+
+  if (cat === 'all' || cat === 'speech') {
+    const rows = SPEECH_ERRORS.filter(r => !q || r[0].includes(q) || r[1].includes(q));
+    if (rows.length) {
+      html += `<h3 class="subhead">ثانيًا: الأخطاء الشائعة في النطق (${rows.length})</h3>
+      <div class="table-wrap"><table><thead><tr><th>النطق الخطأ</th><th>الصواب</th><th>النطق الخطأ</th><th>الصواب</th></tr></thead><tbody>`;
+      for (let i = 0; i < rows.length; i += 2) {
+        const a = rows[i];
+        const b = rows[i + 1];
+        html += `<tr>
+          <td><span class="bad-word">${a[0]}</span></td><td><span class="good-word">${a[1]}</span></td>
+          <td>${b ? `<span class="bad-word">${b[0]}</span>` : ''}</td><td>${b ? `<span class="good-word">${b[1]}</span>` : ''}</td>
+        </tr>`;
+      }
+      html += `</tbody></table></div>`;
+    }
+  }
+
+  if (cat === 'all' || cat === 'diff') {
+    const diffs = WORD_DIFFS.filter(item => !q || item.p.includes(q) || item.d.includes(q));
+    if (diffs.length) {
+      html += `<h3 class="subhead">ثالثًا: الفروق اللغوية بين المفردات المتقاربة (${diffs.length})</h3><div class="card-grid">`;
+      html += diffs.map((item, idx) => `
+        <div class="concept-card">
+          <span class="index-num">${String(idx + 1).padStart(2, '0')}</span>
+          <h4 class="concept-title">${item.p}</h4>
+          <p class="concept-desc">${item.d}</p>
+        </div>
+      `).join('');
+      html += `</div>`;
+    }
+  }
+
+  if (cat === 'all' || cat === 'media') {
+    const rows = MEDIA_ERRORS.filter(r => !q || r[0].includes(q) || r[1].includes(q) || r[2].includes(q));
+    if (rows.length) {
+      html += `<h3 class="subhead">رابعًا: الأخطاء الشائعة بين الإعلاميين وتعليلها (${rows.length})</h3>
+      <div class="table-wrap"><table><thead><tr><th>الخطأ الشائع</th><th>الصواب</th><th>السبب النحوي واللغوي</th></tr></thead><tbody>`;
+      html += rows.map(r => `
+        <tr>
+          <td><span class="bad-word">${r[0]}</span></td>
+          <td><span class="good-word">${r[1]}</span></td>
+          <td>${r[2]}</td>
+        </tr>
+      `).join('');
+      html += `</tbody></table></div>`;
+    }
+  }
+
+  container.innerHTML = html || `<p class="concept-desc">لا توجد نتائج مطابقة للبحث الحالي.</p>`;
+}
+
+function loadIrabSentence(idx) {
+  const tokensEl = document.getElementById('irab-tokens');
+  const detailEl = document.getElementById('irab-detail');
+  if (!tokensEl || !detailEl) return;
+  const list = IRAB_SENTENCES[idx] || IRAB_SENTENCES[0];
+  tokensEl.innerHTML = list.map((tok, i) => `
+    <button type="button" class="irab-token" onclick="showIrabToken(${idx}, ${i}, this)">${tok.w}</button>
+  `).join('');
+  detailEl.textContent = `اضغط على أي كلمة من الجملة المعروضة لعرض إعرابها التفصيلي.`;
+}
+
+function showIrabToken(sentIdx, tokIdx, btn) {
+  const tokensEl = document.getElementById('irab-tokens');
+  const detailEl = document.getElementById('irab-detail');
+  if (!tokensEl || !detailEl) return;
+  tokensEl.querySelectorAll('.irab-token').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  const tok = IRAB_SENTENCES[sentIdx][tokIdx];
+  detailEl.innerHTML = `<strong>${tok.w}:</strong> ${tok.info}`;
+}
+
+function renderMiniQuizzes() {
+  document.querySelectorAll('.quiz-box[data-quiz-id]').forEach(box => {
+    const qid = box.dataset.quizId;
+    const questions = MINI_QUIZZES[qid];
+    if (!questions) return;
+    box.innerHTML = `
+      <div class="quiz-head">
+        <strong>اختبر فهمك السريع لهذا الموضوع</strong>
+        <span class="dossier-meta">${questions.length} أسئلة</span>
+      </div>
+      ${questions.map((item, qi) => {
+        const key = `${qid}-${qi}`;
+        const chosen = appState.quizAnswers[key];
+        const answered = typeof chosen === 'number';
+        const isCorrect = answered && chosen === item.a;
+        return `
+          <div class="quiz-q">
+            <p class="quiz-q-title">${item.q}</p>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oi) => {
+                let cls = 'quiz-opt';
+                if (answered) {
+                  if (oi === item.a) cls += ' is-correct';
+                  else if (oi === chosen) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" onclick="answerMiniQuiz('${qid}', ${qi}, ${oi})">${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="quiz-feedback ${answered ? 'show ' + (isCorrect ? 'ok' : 'err') : ''}">
+              ${answered ? (isCorrect ? `إجابة صحيحة! ${item.exp}` : `إجابة غير دقيقة. الصواب: «${item.opts[item.a]}» — ${item.exp}`) : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  });
+}
+
+function answerMiniQuiz(qid, qi, oi) {
+  appState.quizAnswers[`${qid}-${qi}`] = oi;
+  renderMiniQuizzes();
+  updateKPIs();
+  persistState();
+}
+
+// ==================== FLASHCARDS ====================
+
+function renderFlashcard() {
+  const txt = document.getElementById('fc-text');
+  const hint = document.getElementById('fc-hint');
+  const badge = document.getElementById('fc-badge');
+  const counter = document.getElementById('flashcard-counter');
+  if (!txt || !hint || !badge || !counter) return;
+
+  const card = FLASHCARDS[appState.fcIndex] || FLASHCARDS[0];
+  counter.textContent = `بطاقة ${appState.fcIndex + 1} من ${FLASHCARDS.length}`;
+  if (appState.fcFlipped) {
+    badge.textContent = `الإجابة والقاعدة`;
+    txt.textContent = card.q;
+    hint.textContent = card.a;
+  } else {
+    badge.textContent = `سؤال / مصطلح`;
+    txt.textContent = card.q;
+    hint.textContent = `اضغط على البطاقة أو زر «اقلب البطاقة» لإظهار الإجابة`;
+  }
+}
+
+function flipFlashcard() {
+  appState.fcFlipped = !appState.fcFlipped;
+  renderFlashcard();
+  persistState();
+}
+
+function nextFlashcard() {
+  appState.fcIndex = (appState.fcIndex + 1) % FLASHCARDS.length;
+  appState.fcFlipped = false;
+  renderFlashcard();
+  persistState();
+}
+
+function prevFlashcard() {
+  appState.fcIndex = (appState.fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+  appState.fcFlipped = false;
+  renderFlashcard();
+  persistState();
+}
+
+// ==================== FINAL EXAM BANK ====================
+
+function switchExamMode(mode) {
+  appState.examMode = mode;
+  ['mcq', 'tf', 'essay'].forEach(m => {
+    const btn = document.getElementById(`tab-${m}`);
+    if (!btn) return;
+    if (m === mode) {
+      btn.classList.add('btn-pill-active');
+      btn.classList.remove('btn-secondary');
+    } else {
+      btn.classList.remove('btn-pill-active');
+      btn.classList.add('btn-secondary');
+    }
+  });
+  renderExamContainer();
+  persistState();
+}
+
+function renderExamContainer() {
+  const el = document.getElementById('exam-container');
+  if (!el) return;
+  const mode = appState.examMode;
+
+  if (mode === 'mcq') {
+    el.innerHTML = EXAM_MCQ.map((item, idx) => {
+      const key = `mcq-${idx}`;
+      const chosen = appState.examAnswers[key];
+      const answered = typeof chosen === 'number';
+      const isOk = answered && chosen === item.a;
+      return `
+        <div class="quiz-q">
+          <p class="quiz-q-title">${item.q}</p>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oi) => {
+              let cls = 'quiz-opt';
+              if (answered) {
+                if (oi === item.a) cls += ' is-correct';
+                else if (oi === chosen) cls += ' is-wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="answerExamMCQ(${idx}, ${oi})">${opt}</button>`;
+            }).join('')}
+          </div>
+          <div class="quiz-feedback ${answered ? 'show ' + (isOk ? 'ok' : 'err') : ''}">
+            ${answered ? (isOk ? `ممتاز! ${item.exp}` : `راجع القاعدة: الصواب «${item.opts[item.a]}» — ${item.exp}`) : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  } else if (mode === 'tf') {
+    el.innerHTML = EXAM_TF.map((item, idx) => {
+      const key = `tf-${idx}`;
+      const chosen = appState.examAnswers[key];
+      const answered = typeof chosen === 'boolean';
+      const isOk = answered && chosen === item.ans;
+      return `
+        <div class="quiz-q">
+          <p class="quiz-q-title">${item.q}</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt ${answered ? (item.ans === true ? 'is-correct' : (chosen === true ? 'is-wrong' : '')) : ''}" onclick="answerExamTF(${idx}, true)">صواب (✓)</button>
+            <button type="button" class="quiz-opt ${answered ? (item.ans === false ? 'is-correct' : (chosen === false ? 'is-wrong' : '')) : ''}" onclick="answerExamTF(${idx}, false)">خطأ (✗)</button>
+          </div>
+          <div class="quiz-feedback ${answered ? 'show ' + (isOk ? 'ok' : 'err') : ''}">
+            ${answered ? item.exp : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  } else {
+    el.innerHTML = EXAM_ESSAY.map(item => `
+      <details class="accordion">
+        <summary>${item.q}</summary>
+        <div style="padding-top: var(--space-xs); color: var(--on-surface);">${item.a}</div>
+      </details>
+    `).join('');
+  }
+}
+
+function answerExamMCQ(idx, oi) {
+  appState.examAnswers[`mcq-${idx}`] = oi;
+  renderExamContainer();
+  updateKPIs();
+  persistState();
+}
+
+function answerExamTF(idx, val) {
+  appState.examAnswers[`tf-${idx}`] = val;
+  renderExamContainer();
+  updateKPIs();
+  persistState();
+}
+
+// ==================== PROGRESS & KPIs ====================
+
+function toggleSectionComplete(secId) {
+  const idx = appState.completedSections.indexOf(secId);
+  if (idx === -1) appState.completedSections.push(secId);
+  else appState.completedSections.splice(idx, 1);
+  updateKPIs();
+  persistState();
+}
+
+function updateKPIs() {
+  const totalMain = 12;
+  const doneCount = appState.completedSections.filter(id => id !== 'sec-exam').length;
+  const kpiDone = document.getElementById('kpi-completed');
+  const bar = document.getElementById('progress-bar-fill');
+  if (kpiDone) kpiDone.textContent = `${doneCount} / ${totalMain} وحدة`;
+  if (bar) bar.style.width = `${Math.round((doneCount / totalMain) * 100)}%`;
+
+  // Update sidebar checkmarks & buttons
+  const allIds = ['sec-01','sec-02','sec-03','sec-04','sec-05','sec-06','sec-07','sec-08','sec-09','sec-10','sec-11','sec-12','sec-exam'];
+  allIds.forEach(id => {
+    const isDone = appState.completedSections.includes(id);
+    const chk = document.getElementById(`chk-${id}`);
+    if (chk) chk.textContent = isDone ? '✓' : '';
+    const btn = document.getElementById(`btn-done-${id}`);
+    if (btn) {
+      if (isDone) {
+        btn.textContent = 'مكتمل ✓ (اضغط للإلغاء)';
+        btn.classList.add('btn-pill-active');
+        btn.classList.remove('btn-secondary');
+      } else {
+        btn.textContent = id === 'sec-exam' ? 'أتممت المراجعة النهائية ✓' : 'تمت مذاكرة الموضوع ✓';
+        btn.classList.remove('btn-pill-active');
+        btn.classList.add('btn-secondary');
+      }
+    }
+  });
+
+  // Compute total correct answers across mini-quizzes + exam bank
+  let correct = 0;
+  Object.keys(MINI_QUIZZES).forEach(qid => {
+    MINI_QUIZZES[qid].forEach((item, qi) => {
+      if (appState.quizAnswers[`${qid}-${qi}`] === item.a) correct++;
+    });
+  });
+  EXAM_MCQ.forEach((item, idx) => {
+    if (appState.examAnswers[`mcq-${idx}`] === item.a) correct++;
+  });
+  EXAM_TF.forEach((item, idx) => {
+    if (appState.examAnswers[`tf-${idx}`] === item.ans) correct++;
+  });
+
+  const kpiScore = document.getElementById('kpi-score');
+  if (kpiScore) kpiScore.textContent = `${correct} إجابة صحيحة`;
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'تأكيد إعادة الضبط؟ اضغط مجددًا';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'إعادة ضبط التقدم';
+  appState = {
+    completedSections: [],
+    quizAnswers: {},
+    examAnswers: {},
+    fcIndex: 0,
+    fcFlipped: false,
+    examMode: 'mcq'
+  };
+  renderMiniQuizzes();
+  renderFlashcard();
+  switchExamMode('mcq');
+  updateKPIs();
+  persistState();
+}
+
+// ==================== INIT ====================
+
+async function initApp() {
+  let saved = null;
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      saved = await window.notebookAppApi.getAppState();
+    }
+  } catch (e) {
+    // Fallback to localStorage
+  }
+  if (!saved) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (e) {
+      // Fallback to fresh state
+    }
+  }
+  if (saved && typeof saved === 'object') {
+    appState = {
+      completedSections: Array.isArray(saved.completedSections) ? saved.completedSections : [],
+      quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {},
+      examAnswers: saved.examAnswers && typeof saved.examAnswers === 'object' ? saved.examAnswers : {},
+      fcIndex: typeof saved.fcIndex === 'number' ? saved.fcIndex : 0,
+      fcFlipped: Boolean(saved.fcFlipped),
+      examMode: ['mcq', 'tf', 'essay'].includes(saved.examMode) ? saved.examMode : 'mcq'
+    };
+  }
+
+  renderMediaFeatures();
+  renderPunctuationTable();
+  renderLoanwords();
+  renderErrorsSection();
+  loadIrabSentence(0);
+  renderMiniQuizzes();
+  renderFlashcard();
+  switchExamMode(appState.examMode);
+  updateKPIs();
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  // Highlight active TOC link on scroll
+  const sections = document.querySelectorAll('.topic-section');
+  const tocLinks = document.querySelectorAll('.toc-link');
+  if ('IntersectionObserver' in window && sections.length && tocLinks.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach(l => {
+            if (l.dataset.sec === id) l.classList.add('is-active');
+            else l.classList.remove('is-active');
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(sec => obs.observe(sec));
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
